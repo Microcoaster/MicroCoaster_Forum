@@ -1,0 +1,155 @@
+<%- include('partials/head') %>
+
+<% const CAT_PHOTOS = ['incoming-crimson', 't-tracks', 'launch-tile', 'c-stage']; %>
+<% const RIDES = ['Zephyr', 'Legacy Series', 'Founders Edition', 'ESP32', 'Lift Hill', 'Launch Track', 'Switch Track', 'Smoke Machine'].flatMap((name, i) => [name, t('home.marquee').split(';')[i]]).filter(Boolean); %>
+<section class="hero<%= user ? ' hero-member' : '' %>" data-hero>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-media" aria-hidden="true">
+    <div class="hero-ride"><%- photo('hero', { sizes: '(max-width: 760px) 190vw, 110vw', eager: true }) %></div>
+  </div>
+  <div class="hero-in">
+    <p class="kicker"><span class="kicker-dot"></span><%= t('home.eyebrow') %></p>
+    <h1 class="hero-title" data-split><%= user ? t('home.welcome_back', { name: user.username }) : t('home.title') %></h1>
+    <p class="hero-lead"><%= user ? t('home.member_lead') : t('home.lead') %></p>
+    <div class="hero-cta">
+      <% if (user) { %>
+        <a class="btn btn-accent btn-lg btn-go" href="/recent?filter=unread"><%= t('home.unread') %><%- icon('go') %></a>
+      <% } else { %>
+        <a class="btn btn-accent btn-lg btn-go" href="/register"><%= t('home.join') %><%- icon('go') %></a>
+      <% } %>
+      <a class="btn btn-ghost btn-lg" href="#forums"><%= t('home.browse') %></a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt><%= t('home.threads') %></dt><dd data-count="<%= stats.threads %>"><%= num(stats.threads) %></dd></div>
+      <div><dt><%= t('home.posts') %></dt><dd data-count="<%= stats.posts %>"><%= num(stats.posts) %></dd></div>
+      <div><dt><%= t('home.members') %></dt><dd data-count="<%= stats.members %>"><%= num(stats.members) %></dd></div>
+      <div><dt><%= t('home.online_short') %></dt><dd data-count="<%= online.length %>"><%= num(online.length) %></dd></div>
+    </dl>
+  </div>
+  <p class="hero-note" aria-hidden="true">MicroCoaster · Zephyr</p>
+</section>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <% for (let n = 0; n < 2; n++) { for (const ride of RIDES) { %><span><%= ride %><%- icon('star') %></span><% } } %>
+  </div>
+</div>
+
+<section class="gens">
+  <header class="sec-head">
+    <p class="kicker kicker-dark"><%= t('home.gens_kicker') %></p>
+    <h2><%= t('home.gens_title') %></h2>
+  </header>
+  <div class="gens-row">
+    <% [['founders', 'gen-founders', null], ['legacy', 'gen-legacy', '1:78'], ['zephyr', 'gen-zephyr', 'H0 · 1:87']].forEach(([slug, pic, scale], i) => { %>
+      <a class="ptile ptile-tall" href="/f/<%= slug %>" data-tilt>
+        <%- photo(pic, { sizes: '(max-width: 860px) 100vw, 420px' }) %>
+        <span class="ptile-n"><%= t('home.gen_n', { n: i + 1 }) %><% if (scale) { %> · <%= scale %><% } %></span>
+        <span class="ptile-body">
+          <span class="ptile-title"><%= t('home.gen_' + slug) %></span>
+          <span class="ptile-text"><%= t('home.gen_' + slug + '_text') %></span>
+        </span>
+        <span class="tag-go"><%= t('home.gen_go') %><%- icon('go') %></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="explore">
+  <header class="sec-head">
+    <p class="kicker kicker-dark"><%= t('home.explore_kicker') %></p>
+    <h2><%= t('home.explore_title') %></h2>
+  </header>
+  <div class="bento">
+    <% board.forEach((category, i) => { %>
+      <a class="ptile" href="#c<%= i + 1 %>" data-tilt>
+        <%- photo(CAT_PHOTOS[i % CAT_PHOTOS.length], { sizes: '(max-width: 760px) 100vw, 60vw' }) %>
+        <span class="ptile-n"><%= String(i + 1).padStart(2, '0') %></span>
+        <% if (credit(CAT_PHOTOS[i % CAT_PHOTOS.length])) { %><span class="pcredit"><%= t('site.photo_by', { name: credit(CAT_PHOTOS[i % CAT_PHOTOS.length]) }) %></span><% } %>
+        <span class="ptile-body">
+          <span class="ptile-meta"><%= t('home.forums_n', { count: category.forums.length, n: category.forums.length }) %></span>
+          <span class="ptile-title"><%= loc(category, 'name') %></span>
+        </span>
+        <span class="tag-go"><%= t('home.enter') %><%- icon('go') %></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<div class="home-forums" id="forums">
+  <div class="layout-main">
+    <% board.forEach((category, i) => { %>
+      <section class="group" id="c<%= i + 1 %>">
+        <header class="group-head">
+          <span class="group-n" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+          <h2><%= loc(category, 'name') %></h2>
+          <span class="group-count"><%= t('home.forums_n', { count: category.forums.length, n: category.forums.length }) %></span>
+        </header>
+        <ul class="frows">
+          <% for (const f of category.forums) { %>
+            <li class="frow<%= fresh.has(f.id) ? ' is-unread' : '' %>">
+              <span class="frow-ico"><% if (forumPhoto(f.slug)) { %><%- thumb(forumPhoto(f.slug)) %><% } else { %><%- icon(f.icon) %><% } %><span class="led<%= fresh.has(f.id) ? ' on' : '' %>"></span></span>
+              <div class="frow-main">
+                <a class="frow-name" href="/f/<%= f.slug %>"><%= loc(f, 'name') %></a>
+                <% if (f.staff_only) { %><span class="label label-news"><%= t('forum.official') %></span><% } %>
+                <p><%= loc(f, 'desc') %></p>
+              </div>
+              <div class="frow-stats">
+                <span class="stat"><b><%= compact(f.thread_count) %></b><%= t('forum.threads_label', { count: f.thread_count }) %></span>
+                <span class="stat"><b><%= compact(f.post_count) %></b><%= t('forum.posts_label', { count: f.post_count }) %></span>
+              </div>
+              <div class="frow-last">
+                <% if (f.lt_id) { %>
+                  <%- avatar(f.lt_user, f.lt_avatar, 'sm') %>
+                  <span>
+                    <a href="/t/<%= f.lt_id %>-<%= f.lt_slug %>?page=last"><%= f.lt_title %></a>
+                    <small><span class="<%= userClass(f.lt_user, f.lt_role) %>"><%= f.lt_user %></span> · <%- when(f.lt_at) %></small>
+                  </span>
+                <% } else { %>
+                  <small class="muted"><%= t('forum.empty_short') %></small>
+                <% } %>
+              </div>
+            </li>
+          <% } %>
+          <% if (i === 0) { %>
+            <li class="frow frow-link">
+              <span class="frow-ico"><%- thumb('manual') %></span>
+              <div class="frow-main">
+                <a class="frow-name" href="<%= links.docs %>" rel="noopener"><%= t('home.docs_name') %></a>
+                <p><%= t('home.docs_desc') %></p>
+              </div>
+              <div class="frow-stats"></div>
+              <div class="frow-last"><a class="frow-out" href="<%= links.docs %>" rel="noopener" tabindex="-1" aria-hidden="true"><%= t('home.docs_open') %><%- icon('external') %></a></div>
+            </li>
+          <% } %>
+        </ul>
+      </section>
+    <% }) %>
+  </div>
+</div>
+
+<div class="home-after">
+  <% if (staff.length > 0) { %>
+    <section class="home-team">
+      <p class="kicker"><span class="kicker-dot"></span><%= t('home.team') %></p>
+      <ul>
+        <% for (const s of staff) { %>
+          <li>
+            <%- avatar(s.username, s.avatar, 'md') %>
+            <span><%- userLink(s.username, s.role) %><small><%= t(String(s.badges).split(',').includes('management') ? 'badge.management' : 'role.admin') %></small></span>
+          </li>
+        <% } %>
+      </ul>
+    </section>
+  <% } %>
+
+  <section class="card card-help">
+    <div class="card-pic"><%- photo('workshop', { sizes: '(max-width: 760px) 100vw, 420px' }) %></div>
+    <div class="card-help-in">
+      <h3 class="card-title"><%= t('home.help_title') %></h3>
+      <p class="small"><%= t('home.help_text') %></p>
+      <a class="btn btn-block" href="/tickets/new"><%- icon('ticket') %><%= t('ticket.new') %></a>
+    </div>
+  </section>
+</div>
+
+<%- include('partials/foot') %>

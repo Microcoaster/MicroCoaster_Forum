@@ -1,19 +1,35 @@
-const express = require('express');
-const path = require('path');
+'use strict';
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+const config = require('./src/config');
+const { openDefault, now } = require('./src/db');
+const { createApp } = require('./src/app');
+const live = require('./src/live');
 
-// Configuration des fichiers statiques
-app.use(express.static(path.join(__dirname, 'public')));
+const db = openDefault();
+const app = createApp(db);
 
-// Route principale
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+// Ménage quotidien : sessions expirées et vieilles notifications déjà lues.
+const sweep = () => {
+  db.run('DELETE FROM sessions WHERE expires_at < ?', now());
+  db.run('DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at < ?', now() - 90 * 86400);
+};
+sweep();
+setInterval(sweep, 86400 * 1000).unref();
+
+const server = app.listen(config.port, () => {
+  console.log(`MicroCoaster Forum : http://localhost:${config.port}`);
+  if (!config.adminEmail) {
+    console.log('ADMIN_EMAIL n’est pas défini : aucun compte ne deviendra administrateur à l’inscription.');
+  }
 });
 
-// Démarrage du serveur
-app.listen(PORT, () => {
-  console.log(`🎢 Serveur MicroCoaster Forum démarré sur http://localhost:${PORT}`);
-  console.log(`📅 Lancement prévu le 1er janvier 2026`);
-});
+function shutdown() {
+  live.closeAll();
+  server.close(() => {
+    db.close();
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(0), 3000).unref();
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

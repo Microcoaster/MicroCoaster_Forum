@@ -1,0 +1,40 @@
+</main>
+
+<footer class="footer">
+  <section class="cta">
+    <%- photo('sunset', { sizes: '(max-width: 1280px) 100vw, 1232px' }) %>
+    <p class="kicker"><span class="kicker-dot"></span><%= t('site.cta_kicker') %></p>
+    <h2><%= t('site.cta_title') %></h2>
+    <p><%= t('site.cta_text') %></p>
+    <div class="cta-actions">
+      <a class="btn btn-accent btn-lg btn-go" href="<%= links.discord %>" rel="noopener"><%= t('site.cta_button') %><%- icon('go') %></a>
+      <a class="btn btn-ghost btn-lg" href="<%= links.site %>" rel="noopener"><%= t('site.cta_shop') %></a>
+    </div>
+  </section>
+
+  <div class="footer-in">
+    <div>
+      <p class="footer-say"><%= t('site.tagline') %></p>
+      <div class="socials">
+        <a href="<%= links.discord %>" rel="noopener"><%- icon('discord') %>Discord</a>
+        <a href="<%= links.instagram %>" rel="noopener"><%- icon('instagram') %>Instagram</a>
+        <a href="<%= links.youtube %>" rel="noopener"><%- icon('youtube') %>YouTube</a>
+        <a href="<%= links.github %>" rel="noopener"><%- icon('github') %>GitHub</a>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="<%= t('site.footer_nav') %>">
+      <a href="/"><%= t('nav.forums') %><%- icon('arrow') %></a>
+      <a href="<%= links.site %>" rel="noopener"><%= t('link.site') %><%- icon('arrow') %></a>
+      <a href="/recent"><%= t('nav.recent') %><%- icon('arrow') %></a>
+      <a href="<%= links.app %>" rel="noopener"><%= t('link.app') %><%- icon('arrow') %></a>
+      <a href="/tickets"><%= t('nav.tickets') %><%- icon('arrow') %></a>
+      <a href="<%= links.docs %>" rel="noopener"><%= t('link.docs') %><%- icon('arrow') %></a>
+      <a href="/members"><%= t('nav.members') %><%- icon('arrow') %></a>
+      <a href="/rules"><%= t('rules.title') %><%- icon('arrow') %></a>
+    </nav>
+  </div>
+  <img class="footer-mark" src="/img/logo.svg?v=2" alt="" width="1232" height="91" loading="lazy" aria-hidden="true">
+  <p class="footer-base"><span>MicroCoaster Forum</span><span>Founders · Legacy · Zephyr</span><span><%= t('site.footer_base') %></span></p>
+</footer>
+</body>
+</html>

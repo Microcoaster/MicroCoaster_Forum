@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+
+<% const CAT_ICON = { technical: 'settings', product: 'cube', warranty: 'shield', business: 'globe', other: 'chat' }; %>
+<div class="ask">
+  <header class="ask-head">
+    <p class="kicker"><span class="kicker-dot"></span><a href="/tickets"><%= t('nav.tickets') %></a></p>
+    <h1><%= t('ticket.new') %></h1>
+    <p><%= t('ticket.new_lead') %></p>
+  </header>
+
+  <form method="post" action="/tickets/new" class="form ask-form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+    <fieldset class="field">
+      <legend><%= t('ticket.category') %></legend>
+      <div class="ask-cats">
+        <% for (const c of CATEGORIES) { %>
+          <label class="ask-cat">
+            <input type="radio" name="category" value="<%= c %>" <%= values.category === c ? 'checked' : '' %> required>
+            <span class="ask-cat-ico"><%- icon(CAT_ICON[c]) %></span>
+            <strong><%= t('ticket.cat_' + c) %></strong>
+            <small><%= t('ticket.cat_' + c + '_hint') %></small>
+            <span class="ask-cat-check" aria-hidden="true"><%- icon('check') %></span>
+          </label>
+        <% } %>
+      </div>
+      <% if (errors.category) { %><p class="field-error" role="alert"><%= errors.category %></p><% } %>
+    </fieldset>
+
+    <div class="field">
+      <label for="subject"><%= t('ticket.subject') %></label>
+      <input id="subject" name="subject" type="text" value="<%= values.subject || '' %>" maxlength="120" required placeholder="<%= t('ticket.subject_ph') %>">
+      <% if (errors.subject) { %><p class="field-error" role="alert"><%= errors.subject %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="body"><%= t('ticket.describe') %></label>
+      <%- include('partials/editor', { value: values.body, rows: 10, placeholder: t('ticket.describe_ph'), error: errors.body }) %>
+    </div>
+
+    <div class="form-actions ask-actions">
+      <p class="ask-private"><%- icon('lock') %><span><%= t('ticket.private_note') %></span></p>
+      <a class="btn btn-ghost" href="/tickets"><%= t('form.cancel') %></a>
+      <button class="btn btn-accent btn-go"><%= t('ticket.send') %><%- icon('go') %></button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/foot') %>

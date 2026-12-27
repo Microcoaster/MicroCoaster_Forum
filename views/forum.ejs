@@ -1,0 +1,50 @@
+<%- include('partials/head') %>
+
+<nav class="crumbs" aria-label="<%= t('site.breadcrumb') %>">
+  <a href="/"><%= t('nav.forums') %></a><span>/</span>
+  <span><%= loc({ name_fr: board.cat_fr, name_en: board.cat_en }, 'name') %></span>
+</nav>
+
+<header class="banner">
+  <% if (forumPhoto(board.slug)) { %><div class="banner-media" aria-hidden="true"><%- photo(forumPhoto(board.slug), { sizes: '(max-width: 760px) 100vw, 900px', eager: true }) %></div><% } %>
+  <% if (credit(forumPhoto(board.slug))) { %><span class="pcredit pcredit-banner"><%= t('site.photo_by', { name: credit(forumPhoto(board.slug)) }) %></span><% } %>
+  <div class="banner-text">
+    <p class="kicker"><span class="kicker-dot"></span><%= loc({ name_fr: board.cat_fr, name_en: board.cat_en }, 'name') %></p>
+    <h1><%= loc(board, 'name') %></h1>
+    <p><%= loc(board, 'desc') %></p>
+  </div>
+  <% if (canPost) { %>
+    <a class="btn btn-accent" href="/f/<%= board.slug %>/new"><%- icon('plus') %><%= t('thread.new') %></a>
+  <% } else if (!user) { %>
+    <a class="btn btn-accent" href="/login?next=<%= encodeURIComponent('/f/' + board.slug + '/new') %>"><%- icon('plus') %><%= t('thread.new') %></a>
+  <% } %>
+</header>
+
+<div class="filters">
+  <div class="seg" role="group" aria-label="<%= t('forum.sort') %>">
+    <% for (const s of ['active', 'new', 'top', 'unanswered']) { %>
+      <a class="<%= sort === s ? 'on' : '' %>" href="<%= withQuery(req, { sort: s === 'active' ? null : s, page: null }) %>"><%= t('forum.sort_' + s) %></a>
+    <% } %>
+  </div>
+  <div class="chips" role="group" aria-label="<%= t('forum.filter') %>">
+    <a class="chip<%= !label ? ' on' : '' %>" href="<%= withQuery(req, { label: null, page: null }) %>"><%= t('forum.all') %></a>
+    <% for (const l of LABELS) { %>
+      <a class="chip<%= label === l ? ' on' : '' %>" href="<%= withQuery(req, { label: l, page: null }) %>"><%= t('label.' + l) %></a>
+    <% } %>
+  </div>
+</div>
+
+<% if (threads.length === 0) { %>
+  <div class="empty">
+    <%- icon(board.icon) %>
+    <h2><%= label || sort === 'unanswered' ? t('forum.empty_filtered') : t('forum.empty') %></h2>
+    <p><%= t('forum.empty_hint') %></p>
+  </div>
+<% } else { %>
+  <ul class="trows">
+    <% for (const row of threads) { %><%- include('partials/thread-row', { row }) %><% } %>
+  </ul>
+  <%- include('partials/pager', { page, pageCount }) %>
+<% } %>
+
+<%- include('partials/foot') %>

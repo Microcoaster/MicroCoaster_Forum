@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-nav') %>
+
+<% if (reports.length === 0) { %>
+  <div class="empty"><%- icon('check') %><h2><%= t('admin.no_reports') %></h2><p><%= t('admin.no_reports_hint') %></p></div>
+<% } %>
+
+<ul class="reports">
+  <% for (const r of reports) { %>
+    <li class="card">
+      <header>
+        <a class="results-title" href="/p/<%= r.post_id %>"><%= r.thread_title %></a>
+        <small><%= t('admin.posted_by') %> <%- userLink(r.author, r.author_role) %></small>
+      </header>
+      <blockquote><%= r.excerpt %></blockquote>
+      <p class="small"><b><%= t('report.reason') %> :</b> <%= r.reason %> <span class="muted">— <%= r.reporter %>, <%- when(r.created_at) %></span></p>
+      <div class="row">
+        <a class="btn btn-ghost btn-sm" href="/p/<%= r.post_id %>"><%- icon('eye') %><%= t('admin.view_post') %></a>
+        <a class="btn btn-ghost btn-sm" href="/u/<%= r.author %>"><%- icon('user') %><%= t('admin.view_author') %></a>
+        <form method="post" action="/admin/reports/<%= r.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm" name="action" value="handle"><%= t('admin.handled') %></button></form>
+        <form method="post" action="/admin/reports/<%= r.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-ghost btn-sm" name="action" value="dismiss"><%= t('admin.dismiss') %></button></form>
+      </div>
+    </li>
+  <% } %>
+</ul>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,14 @@
+<div class="field-row">
+  <div class="field"><label for="<%= pfx %>-fr"><%= t('admin.name_fr') %></label><input id="<%= pfx %>-fr" name="name_fr" value="<%= f.name_fr || '' %>" maxlength="60" required></div>
+  <div class="field"><label for="<%= pfx %>-en"><%= t('admin.name_en') %></label><input id="<%= pfx %>-en" name="name_en" value="<%= f.name_en || '' %>" maxlength="60"></div>
+</div>
+<div class="field"><label for="<%= pfx %>-dfr"><%= t('admin.desc_fr') %></label><input id="<%= pfx %>-dfr" name="desc_fr" value="<%= f.desc_fr || '' %>" maxlength="200"></div>
+<div class="field"><label for="<%= pfx %>-den"><%= t('admin.desc_en') %></label><input id="<%= pfx %>-den" name="desc_en" value="<%= f.desc_en || '' %>" maxlength="200"></div>
+<div class="field-row">
+  <div class="field"><label for="<%= pfx %>-cat"><%= t('admin.category') %></label>
+    <select id="<%= pfx %>-cat" name="category_id"><% for (const c of board) { %><option value="<%= c.id %>" <%= f.category_id === c.id ? 'selected' : '' %>><%= loc(c, 'name') %></option><% } %></select></div>
+  <div class="field"><label for="<%= pfx %>-icon"><%= t('admin.icon') %></label>
+    <select id="<%= pfx %>-icon" name="icon"><% for (const n of ICON_NAMES) { %><option <%= f.icon === n ? 'selected' : '' %>><%= n %></option><% } %></select></div>
+  <% if (f.id) { %><div class="field field-xs"><label for="<%= pfx %>-pos"><%= t('admin.position') %></label><input id="<%= pfx %>-pos" name="position" type="number" value="<%= f.position %>"></div><% } %>
+</div>
+<label class="check"><input type="checkbox" name="staff_only" value="1" <%= f.staff_only ? 'checked' : '' %>><span><%= t('admin.staff_only') %></span></label>

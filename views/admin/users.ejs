@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-nav') %>
+
+<form class="bigsearch" action="/admin/users">
+  <%- icon('search') %>
+  <input type="search" name="q" value="<%= q %>" placeholder="<%= t('admin.search_users') %>" aria-label="<%= t('admin.search_users') %>" maxlength="60">
+  <button class="btn"><%= t('nav.search') %></button>
+</form>
+
+<div class="tablewrap admin-users">
+  <table class="table">
+    <thead><tr><th><%= t('admin.col_member') %></th><% if (seesEmail) { %><th><%= t('auth.email') %></th><% } %><th><%= t('admin.role') %></th><th class="num"><%= t('user.posts') %></th><th><%= t('user.joined') %></th><th><%= t('admin.col_state') %></th></tr></thead>
+    <tbody>
+      <% for (const u of users) { %>
+        <tr>
+          <td><span class="cell-user"><%- avatar(u.username, u.avatar, 'sm') %><%- userLink(u.username, u.role) %></span></td>
+          <% if (seesEmail) { %><td><%= u.email %></td><% } %>
+          <td>
+            <% if (isAdmin && u.id !== user.id) { %>
+              <form method="post" action="/admin/users/<%= u.id %>/role" class="inline-form">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <select name="role" aria-label="<%= t('admin.role') %>" data-autosubmit><% for (const r of ROLES) { %><option value="<%= r %>" <%= u.role === r ? 'selected' : '' %>><%= t('role.' + r) %></option><% } %></select>
+                <noscript><button class="btn btn-sm">OK</button></noscript>
+              </form>
+            <% } else { %><%= t('role.' + u.role) %><% } %>
+          </td>
+          <td class="num"><%= num(u.post_count) %></td>
+          <td class="nowrap"><%= shortDate(u.created_at) %></td>
+          <td>
+            <% if (u.banned_until > t0) { %><span class="badge badge-admin"><%= t('user.banned') %></span>
+            <% } else if (u.muted_until > t0) { %><span class="badge badge-support"><%= t('user.muted') %></span>
+            <% } else { %><span class="muted">—</span><% } %>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+  <% if (users.length === 100) { %><p class="small muted table-note"><%= t('admin.users_capped') %></p><% } %>
+</div>
+<p class="small muted"><%= t('admin.users_hint') %></p>
+
+<%- include('../partials/foot') %>

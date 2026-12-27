@@ -1,0 +1,20 @@
+<%# Pagination numérotée (page, pageCount) ou simple précédent / suivant (page, hasMore). %>
+<% if (locals.pageCount !== undefined) { %>
+  <% if (pageCount > 1) { %>
+    <nav class="pager" aria-label="<%= t('pager.label') %>">
+      <% if (page > 1) { %><a class="pager-step" href="<%= withQuery(req, { page: page - 1 }) %>" rel="prev">‹ <span><%= t('pager.prev') %></span></a><% } %>
+      <% for (const n of pages(page, pageCount)) { %>
+        <% if (n === null) { %><span class="pager-gap">…</span>
+        <% } else if (n === page) { %><span class="pager-n on" aria-current="page"><%= n %></span>
+        <% } else { %><a class="pager-n" href="<%= withQuery(req, { page: n === 1 ? null : n }) %>"><%= n %></a><% } %>
+      <% } %>
+      <% if (page < pageCount) { %><a class="pager-step" href="<%= withQuery(req, { page: page + 1 }) %>" rel="next"><span><%= t('pager.next') %></span> ›</a><% } %>
+    </nav>
+  <% } %>
+<% } else if (page > 1 || hasMore) { %>
+  <nav class="pager" aria-label="<%= t('pager.label') %>">
+    <% if (page > 1) { %><a class="pager-step" href="<%= withQuery(req, { page: page - 1 === 1 ? null : page - 1 }) %>" rel="prev">‹ <span><%= t('pager.prev') %></span></a><% } %>
+    <span class="pager-n on" aria-current="page"><%= page %></span>
+    <% if (hasMore) { %><a class="pager-step" href="<%= withQuery(req, { page: page + 1 }) %>" rel="next"><span><%= t('pager.next') %></span> ›</a><% } %>
+  </nav>
+<% } %>

@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+
+<div class="narrow">
+  <header class="pagehead">
+    <span class="pagehead-ico"><%- icon('bell') %></span>
+    <div><h1><%= t('nav.notifications') %></h1></div>
+    <% if (items.some((n) => !n.read_at)) { %>
+      <form method="post" action="/notifications/read">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn btn-ghost"><%- icon('check') %><%= t('recent.mark_read') %></button>
+      </form>
+    <% } %>
+  </header>
+
+  <% if (items.length === 0) { %>
+    <div class="empty">
+      <%- icon('bell') %>
+      <h2><%= t('notif.none') %></h2>
+      <p><%= t('notif.none_hint') %></p>
+    </div>
+  <% } %>
+
+  <ul class="notifs">
+    <% for (const n of items) { %>
+      <li class="<%= n.read_at ? '' : 'is-unread' %>">
+        <a href="/notifications/<%= n.id %>">
+          <span class="led<%= n.read_at ? '' : ' on' %>"></span>
+          <%- avatar(n.actor, n.actor_avatar, 'md') %>
+          <span>
+            <span><b class="<%= userClass(n.actor, n.actor_role) %>"><%= n.actor || t('user.deleted') %></b> <%= t('notif.' + n.type) %></span>
+            <strong><%= n.ticket_id ? n.ticket_subject : n.thread_title %></strong>
+            <small><%- when(n.created_at) %></small>
+          </span>
+        </a>
+      </li>
+    <% } %>
+  </ul>
+</div>
+
+<%- include('partials/foot') %>

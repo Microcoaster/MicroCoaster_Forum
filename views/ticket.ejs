@@ -1,0 +1,119 @@
+<%- include('partials/head') %>
+<% const done = ticket.status === 'closed' || ticket.status === 'resolved'; %>
+
+<nav class="crumbs" aria-label="<%= t('site.breadcrumb') %>">
+  <a href="/tickets"><%= t('nav.tickets') %></a><span>/</span><span><%= ref(ticket.id) %></span>
+</nav>
+
+<header class="thead">
+  <div class="thead-main">
+    <h1><%= ticket.subject %></h1>
+    <div class="thead-meta">
+      <span class="status status-<%= ticket.status %>"><%= t('ticket.status_' + ticket.status) %></span>
+      <span class="prio prio-<%= ticket.priority %>"><%= t('ticket.prio_' + ticket.priority) %></span>
+      <span class="muted"><%= t('ticket.cat_' + ticket.category) %> · <%= t('ticket.opened_by') %> <%- userLink(ticket.username, ticket.role) %> · <%- when(ticket.created_at) %></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout ticket-page">
+  <div class="layout-main">
+    <ol class="chat" data-ticket="<%= ticket.id %>">
+      <% for (const m of messages) { %>
+        <% if (m.kind === 'event') { %>
+          <% const [what, value] = m.body.split(':'); %>
+          <li class="chat-event">
+            <span>
+              <b><%= m.username || t('user.deleted') %></b>
+              <% if (what === 'status') { %><%= t('ticket.ev_status') %> <span class="status status-<%= value %>"><%= t('ticket.status_' + value) %></span>
+              <% } else if (what === 'priority') { %><%= t('ticket.ev_priority') %> <span class="prio prio-<%= value %>"><%= t('ticket.prio_' + value) %></span>
+              <% } else { %><%= value ? t('ticket.ev_assign', { name: value }) : t('ticket.ev_unassign') %><% } %>
+              · <%- when(m.created_at) %>
+            </span>
+          </li>
+        <% } else { %>
+          <li class="chat-msg<%= m.kind === 'note' ? ' is-note' : '' %><%= m.user_id !== ticket.user_id ? ' is-staff' : '' %>" id="m<%= m.id %>">
+            <%- avatar(m.username, m.avatar, 'md') %>
+            <div class="chat-bubble">
+              <header>
+                <%- userLink(m.username, m.role) %> <%- roleBadge(m.role) %>
+                <% if (m.kind === 'note') { %><span class="label label-wip"><%- icon('lock') %><%= t('ticket.note') %></span><% } %>
+                <%- when(m.created_at) %>
+              </header>
+              <div class="md"><%- m.body_html %></div>
+            </div>
+          </li>
+        <% } %>
+      <% } %>
+    </ol>
+
+    <div class="newposts" data-newposts hidden>
+      <a class="btn" href="/tickets/<%= ticket.id %>#end"><%- icon('arrow') %><%= t('ticket.new_message') %></a>
+    </div>
+
+    <% if (ticket.status === 'closed') { %>
+      <div class="callout">
+        <%- icon('lock') %><p><%= t('ticket.closed_notice') %></p>
+        <form method="post" action="/tickets/<%= ticket.id %>/reopen"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-ghost"><%= t('ticket.reopen') %></button></form>
+      </div>
+    <% } else { %>
+      <form method="post" action="/tickets/<%= ticket.id %>/reply" class="reply-form" data-draft="ticket-<%= ticket.id %>">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <%- avatar(user.username, user.avatar, 'md') %>
+        <div class="reply-main" id="end">
+          <%- include('partials/editor', { value: reply.body || '', rows: 5, placeholder: t('ticket.reply_ph'), error: reply.error }) %>
+          <div class="form-actions">
+            <% if (staff && ticket.user_id !== user.id) { %>
+              <label class="check"><input type="checkbox" name="note" value="1"<%= reply.note ? ' checked' : '' %>><span><%= t('ticket.as_note') %></span></label>
+            <% } %>
+            <button class="btn"><%- icon('reply') %><%= t('ticket.send_reply') %></button>
+          </div>
+        </div>
+      </form>
+    <% } %>
+  </div>
+
+  <aside class="layout-side">
+    <section class="card">
+      <h2 class="card-title"><%= t('ticket.details') %></h2>
+      <dl class="kv">
+        <div><dt><%= t('ticket.ref') %></dt><dd class="mono"><%= ref(ticket.id) %></dd></div>
+        <div><dt><%= t('ticket.category') %></dt><dd><%= t('ticket.cat_' + ticket.category) %></dd></div>
+        <div><dt><%= t('ticket.assignee') %></dt><dd><%- ticket.assignee ? userLink(ticket.assignee, ticket.assignee_role) : esc(t('ticket.unassigned')) %></dd></div>
+        <div><dt><%= t('ticket.updated') %></dt><dd><%- when(ticket.updated_at) %></dd></div>
+        <% if (staff) { %><div><dt><%= t('warranty.short') %></dt><dd><% if (locals.warranty) { %><span class="label label-solved"><%- icon('check') %><%= t('warranty.status_on') %></span><% if (warranty.order_ref) { %> <span class="mono"><%= warranty.order_ref %></span><% } %><% } else { %><span class="muted"><%= t('warranty.status_off') %></span><% } %></dd></div><% } %>
+      </dl>
+      <% if (!done && ticket.user_id === user.id) { %>
+        <form method="post" action="/tickets/<%= ticket.id %>/close" data-confirm="<%= t('ticket.close_confirm') %>">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="btn btn-ghost btn-block btn-sm"><%- icon('check') %><%= t('ticket.close') %></button>
+        </form>
+      <% } %>
+    </section>
+
+    <% if (staff) { %>
+      <form method="post" action="/tickets/<%= ticket.id %>/update" class="form form-tight card card-mod">
+        <h2 class="card-title"><%- icon('shield') %><%= t('ticket.manage') %></h2>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="k-status"><%= t('ticket.status') %></label>
+          <select id="k-status" name="status"><% for (const s of STATUSES) { %><option value="<%= s %>" <%= ticket.status === s ? 'selected' : '' %>><%= t('ticket.status_' + s) %></option><% } %></select>
+        </div>
+        <div class="field">
+          <label for="k-prio"><%= t('ticket.priority') %></label>
+          <select id="k-prio" name="priority"><% for (const p of PRIORITIES) { %><option value="<%= p %>" <%= ticket.priority === p ? 'selected' : '' %>><%= t('ticket.prio_' + p) %></option><% } %></select>
+        </div>
+        <div class="field">
+          <label for="k-assign"><%= t('ticket.assignee') %></label>
+          <select id="k-assign" name="assigned_to">
+            <option value=""><%= t('ticket.unassigned') %></option>
+            <% for (const m of team) { %><option value="<%= m.id %>" <%= ticket.assigned_to === m.id ? 'selected' : '' %>><%= m.username %></option><% } %>
+          </select>
+        </div>
+        <button class="btn btn-block btn-sm"><%= t('form.save') %></button>
+      </form>
+    <% } %>
+  </aside>
+</div>
+
+<%- include('partials/foot') %>

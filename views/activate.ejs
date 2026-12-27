@@ -1,0 +1,46 @@
+<%- include('partials/head') %>
+
+<div class="activate">
+  <header class="activate-head">
+    <p class="kicker"><span class="kicker-dot"></span><%= t('warranty.kicker') %></p>
+    <h1><%= t('warranty.title') %></h1>
+    <p><%= t('warranty.lead') %></p>
+  </header>
+
+  <div class="activate-grid">
+    <% if (active) { %>
+      <section class="card activate-card is-on">
+        <span class="activate-ico"><%- icon('check') %></span>
+        <h2><%= t('warranty.on_title') %></h2>
+        <% if (active.legacy) { %><p><%= t('warranty.on_discord') %></p><% } else { %>
+        <p><%= t('warranty.on_text', { date: shortDate(active.used_at) }) %></p>
+        <dl class="kv">
+          <% if (active.order_ref) { %><div><dt><%= t('warranty.order') %></dt><dd class="mono"><%= active.order_ref %></dd></div><% } %>
+          <div><dt><%= t('warranty.code') %></dt><dd class="mono">MC-····-····-<%= active.hint %></dd></div>
+        </dl>
+        <% } %>
+        <a class="btn btn-accent btn-go" href="/tickets/new"><%= t('ticket.new') %><%- icon('go') %></a>
+      </section>
+    <% } else { %>
+      <form method="post" action="/activate" class="card activate-card">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label for="code"><%= t('warranty.code') %></label>
+        <input id="code" name="code" type="text" class="activate-input" value="<%= value %>" placeholder="MC-XXXX-XXXX-XXXX"
+          maxlength="40" required autocomplete="off" autocapitalize="characters" spellcheck="false"<%- error ? ' aria-invalid="true" aria-describedby="code-error"' : '' %>>
+        <% if (error) { %><p class="field-error" id="code-error" role="alert"><%= error %></p><% } %>
+        <p class="small muted"><%= t('warranty.where') %></p>
+        <button class="btn btn-accent btn-lg btn-go"><%= t('warranty.submit') %><%- icon('go') %></button>
+      </form>
+    <% } %>
+
+    <ul class="activate-perks">
+      <li><span><%- icon('shield') %></span><div><h3><%= t('warranty.perk1_title') %></h3><p><%= t('warranty.perk1_text') %></p></div></li>
+      <li><span><%- icon('ticket') %></span><div><h3><%= t('warranty.perk2_title') %></h3><p><%= t('warranty.perk2_text') %></p></div></li>
+      <li><span><%- icon('gem') %></span><div><h3><%= t('warranty.perk3_title') %></h3><p><%= t('warranty.perk3_text') %></p></div></li>
+    </ul>
+  </div>
+
+  <p class="small muted activate-help"><%= t('warranty.lost') %> <a href="/tickets/new"><%= t('ticket.new') %></a>.</p>
+</div>
+
+<%- include('partials/foot') %>

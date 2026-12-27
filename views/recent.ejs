@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+
+<header class="banner">
+  <div class="banner-media" aria-hidden="true"><%- photo('topshot', { sizes: '(max-width: 760px) 100vw, 900px', eager: true }) %></div>
+  <div class="banner-text">
+    <p class="kicker"><span class="kicker-dot"></span><%= t('home.latest') %></p>
+    <h1><%= t('nav.recent') %></h1>
+    <p><%= t('recent.lead') %></p>
+  </div>
+  <% if (user) { %>
+    <form method="post" action="/read-all">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-ghost"><%- icon('check') %><%= t('recent.mark_read') %></button>
+    </form>
+  <% } %>
+</header>
+
+<% if (user) { %>
+  <div class="filters">
+    <div class="seg">
+      <a class="<%= !onlyUnread && !onlyFollowed ? 'on' : '' %>" href="/recent"><%= t('forum.all') %></a>
+      <a class="<%= onlyUnread ? 'on' : '' %>" href="/recent?filter=unread"><%= t('recent.unread') %></a>
+      <a class="<%= onlyFollowed ? 'on' : '' %>" href="/recent?filter=followed"><%= t('recent.followed') %></a>
+    </div>
+  </div>
+<% } %>
+
+<% if (threads.length === 0) { %>
+  <div class="empty">
+    <%- icon('check') %>
+    <h2><%= onlyUnread ? t('recent.all_read') : t('home.no_activity') %></h2>
+    <p><%= onlyUnread ? t('recent.all_read_hint') : t('forum.empty_hint') %></p>
+  </div>
+<% } else { %>
+  <ul class="trows">
+    <% for (const row of threads) { %><%- include('partials/thread-row', { row, showForum: true }) %><% } %>
+  </ul>
+  <%- include('partials/pager', { page, hasMore }) %>
+<% } %>
+
+<%- include('partials/foot') %>

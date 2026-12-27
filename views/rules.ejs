@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+
+<div class="rulespage">
+  <header class="rules-head">
+    <p class="kicker"><span class="kicker-dot"></span><%= t('rules.kicker') %></p>
+    <h1><%= t('rules.title') %></h1>
+    <p><%= t('rules.lead') %></p>
+  </header>
+  <ol class="rules">
+    <% for (let i = 1; i <= 6; i++) { %>
+      <li>
+        <span class="rules-n" aria-hidden="true"><%= String(i).padStart(2, '0') %></span>
+        <h2><%= t(`rules.r${i}_title`) %></h2>
+        <p><%= t(`rules.r${i}_text`) %></p>
+      </li>
+    <% } %>
+  </ol>
+  <aside class="rules-end">
+    <p><%= t('rules.outro') %></p>
+    <a class="btn btn-accent btn-go" href="/tickets/new"><%= t('ticket.new') %><%- icon('go') %></a>
+  </aside>
+</div>
+
+<%- include('partials/foot') %>

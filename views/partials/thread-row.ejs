@@ -1,0 +1,34 @@
+<%# Une ligne de sujet. Attend `row` ; `showForum` affiche le forum d'origine. %>
+<li class="trow<%= row.unread ? ' is-unread' : '' %><%= row.pinned && !locals.showForum ? ' is-pinned' : '' %>">
+  <span class="led<%= row.unread ? ' on' : '' %>" <% if (row.unread) { %>title="<%= t('thread.unread') %>"<% } else { %>aria-hidden="true"<% } %>></span>
+  <a class="trow-av" href="/u/<%= row.author_name %>" tabindex="-1" aria-hidden="true"><%- avatar(row.author_name, row.author_avatar, 'md') %></a>
+  <div class="trow-main">
+    <a class="trow-title" href="<%= threadUrl(row) %>">
+      <% if (row.pinned) { %><span class="flagico pin" title="<%= t('thread.pinned') %>"><%- icon('pin') %></span><% } %>
+      <% if (row.locked) { %><span class="flagico" title="<%= t('thread.locked') %>"><%- icon('lock') %></span><% } %>
+      <%= row.title %>
+    </a>
+    <div class="trow-meta">
+      <%- labelChip(row.label) %>
+      <% if (row.solved_post_id) { %><span class="label label-solved"><%- icon('check') %><%= t('thread.solved') %></span><% } %>
+      <span><%- userLink(row.author_name, row.author_role) %></span>
+      <span class="dot">·</span>
+      <%- when(row.created_at) %>
+      <% if (locals.showForum) { %>
+        <span class="dot">·</span>
+        <a class="quiet" href="/f/<%= row.forum_slug %>"><%= loc(row, 'forum_name') %></a>
+      <% } %>
+    </div>
+  </div>
+  <div class="trow-stats" aria-label="<%= t('thread.replies_n', { count: row.reply_count, n: num(row.reply_count) }) %>">
+    <span class="stat"><b><%= compact(row.reply_count) %></b><%= t('thread.replies_label', { count: row.reply_count }) %></span>
+    <span class="stat hide-m"><b><%= compact(row.view_count) %></b><%= t('thread.views_label', { count: row.view_count }) %></span>
+  </div>
+  <a class="trow-last" href="<%= threadUrl(row) %>?page=last#p<%= row.last_post_id %>">
+    <%- avatar(row.last_name, row.last_avatar, 'xs') %>
+    <span>
+      <span class="<%= userClass(row.last_name, row.last_role) %>"><%= row.last_name %></span>
+      <%- when(row.last_post_at) %>
+    </span>
+  </a>
+</li>

@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-nav') %>
+
+<dl class="tiles">
+  <div class="tile"><dt><%= t('home.members') %></dt><dd><%= num(figures.members) %></dd><small><%= t('admin.this_week', { n: num(figures.newMembers) }) %></small></div>
+  <div class="tile"><dt><%= t('home.posts') %></dt><dd><%= num(figures.posts) %></dd><small><%= t('admin.this_week', { n: num(figures.newPosts) }) %></small></div>
+  <a class="tile<%= openReports ? ' tile-warn' : '' %>" href="/admin/reports"><dt><%= t('admin.open_reports') %></dt><dd><%= num(openReports) %></dd><small><%= t('admin.to_review') %></small></a>
+  <a class="tile" href="/tickets"><dt><%= t('admin.open_tickets') %></dt><dd><%= num(figures.openTickets) %></dd><small><%= t('admin.in_queue') %></small></a>
+  <div class="tile"><dt><%= t('admin.sanctioned') %></dt><dd><%= num(figures.sanctioned) %></dd><small><%= t('admin.sanctioned_hint') %></small></div>
+</dl>
+
+<h2 class="h-section"><%= t('admin.recent_actions') %></h2>
+<%- include('../partials/log-table') %>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,143 @@
+<%- include('partials/head') %>
+<% const t0 = Math.floor(Date.now() / 1000); %>
+<% const banned = profile.banned_until && profile.banned_until > t0; %>
+<% const silenced = profile.muted_until && profile.muted_until > t0; %>
+
+<% const medals = medalsFor(profile, solved); %>
+<header class="pcover">
+  <div class="pcover-media" aria-hidden="true"><%- photo(coverFor(profile.username, profile.cover), { sizes: '(max-width: 1280px) 100vw, 1232px', eager: true }) %></div>
+  <div class="pcover-in">
+    <span class="pcover-av"><%- avatar(profile.username, profile.avatar, 'xl') %><% if (online) { %><span class="pcover-on" title="<%= t('user.online') %>"></span><% } %></span>
+    <div class="pcover-main">
+      <h1><%= profile.username %></h1>
+      <p class="pcover-tags">
+        <%- roleBadge(profile.role, profile.badges) %>
+        <% if (profile.title) { %><span><%= profile.title %></span><% } %>
+        <% if (String(profile.badges || '').split(',').includes('discord')) { %><span class="pcover-discord"><%- icon('discord') %><%= t('discord.imported') %></span><% } %>
+        <% if (banned) { %><span class="badge badge-admin"><%= t('user.banned') %></span><% } %>
+        <% if (silenced) { %><span class="badge badge-support"><%= t('user.muted') %></span><% } %>
+      </p>
+      <ul class="pcover-meta">
+        <li><%- icon('clock') %><%= t('members.since', { date: shortDate(profile.created_at) }) %></li>
+        <% if (profile.location) { %><li><%- icon('pin') %><%= profile.location %></li><% } %>
+        <% if (online) { %><li class="is-online"><span class="pcover-dot"></span><%= t('user.online') %></li>
+        <% } else if (profile.last_seen_at > 0) { %><li><%= t('user.last_seen') %> <%- when(profile.last_seen_at) %></li><% } %>
+      </ul>
+    </div>
+    <% if (user && user.id === profile.id) { %>
+      <a class="btn btn-ghost" href="/settings"><%- icon('settings') %><%= t('nav.settings') %></a>
+    <% } %>
+  </div>
+</header>
+
+<% if (profile.unclaimed) { %>
+  <p class="notice notice-claim"><%- icon('discord') %><span><b><%= t('user.imported') %>.</b> <%= locals.discordLogin ? t('discord.claim_help') : t('user.imported_help') %></span><% if (!user) { %><% if (locals.discordLogin) { %><a class="btn btn-sm" href="/auth/discord"><%= t('discord.continue') %></a><% } %><% } %></p>
+  <% if (isAdmin) { %>
+    <form method="post" action="/admin/users/<%= profile.id %>/merge" class="notice notice-merge" data-confirm="<%= t('discord.merge_confirm') %>">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label for="merge-into"><%= t('discord.merge') %></label>
+      <input id="merge-into" name="into" type="text" required maxlength="20" placeholder="<%= t('discord.merge_ph') %>" autocomplete="off">
+      <button class="btn btn-sm"><%= t('discord.merge') %></button>
+    </form>
+  <% } %>
+<% } %>
+
+<dl class="pstats">
+  <div><dt><%= t('user.posts') %></dt><dd><%= num(profile.post_count) %></dd></div>
+  <div><dt><%= t('user.threads') %></dt><dd><%= num(profile.thread_count) %></dd></div>
+  <div><dt><%= t('user.reputation') %></dt><dd><%= num(profile.reputation) %></dd></div>
+  <div><dt><%= t('user.solutions') %></dt><dd><%= num(solved) %></dd></div>
+</dl>
+
+<div class="layout">
+  <div class="layout-main">
+    <% if (bioHtml) { %>
+      <section class="card"><h2 class="card-title"><%= t('user.about') %></h2><div class="md"><%- bioHtml %></div></section>
+    <% } %>
+
+    <section>
+      <h2 class="h-section"><%= t('user.recent_posts') %></h2>
+      <% if (posts.length === 0) { %>
+        <p class="muted"><%= t('user.no_posts') %></p>
+      <% } %>
+      <ul class="results">
+        <% for (const p of posts) { %>
+          <li>
+            <a class="results-title" href="/p/<%= p.id %>"><%= p.title %></a>
+            <p><%= p.excerpt %></p>
+            <small><%- labelChip(p.label) %> <%= p.is_first ? t('user.started') : t('user.replied') %> · <%- when(p.created_at) %></small>
+          </li>
+        <% } %>
+      </ul>
+    </section>
+  </div>
+
+  <aside class="layout-side">
+    <section class="card">
+      <h2 class="card-title"><%= t('medal.title') %></h2>
+      <% if (medals.length === 0) { %><p class="muted small">—</p><% } %>
+      <ul class="medals">
+        <% for (const m of medals) { %>
+          <li class="medal medal-<%= m.kind %>">
+            <span class="medal-ico"><%- medalIcon(m.kind) %></span>
+            <span><b><%= t('medal.' + m.kind) %></b><small><%= t('medal.' + m.kind + '_text') %></small></span>
+          </li>
+        <% } %>
+      </ul>
+    </section>
+
+    <% if (isMod && user.id !== profile.id && canSanction) { %>
+      <section class="card card-mod">
+        <h2 class="card-title"><%- icon('shield') %><%= t('admin.moderation') %></h2>
+        <% if (banned || silenced) { %>
+          <p class="small"><%= banned ? t('user.banned_until', { date: fullDate(profile.banned_until) }) : t('user.muted_until', { date: fullDate(profile.muted_until) }) %><% if (profile.sanction_reason) { %> — <%= profile.sanction_reason %><% } %></p>
+          <form method="post" action="/admin/users/<%= profile.id %>/sanction">
+            <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="kind" value="lift">
+            <button class="btn btn-ghost btn-block btn-sm"><%= t('admin.lift') %></button>
+          </form>
+        <% } %>
+        <form method="post" action="/admin/users/<%= profile.id %>/sanction" class="form form-tight">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div class="field-row">
+            <div class="field"><label for="s-kind"><%= t('admin.sanction') %></label>
+              <select id="s-kind" name="kind"><option value="mute"><%= t('admin.mute') %></option><option value="ban"><%= t('admin.ban') %></option></select></div>
+            <div class="field"><label for="s-dur"><%= t('admin.duration') %></label>
+              <select id="s-dur" name="duration"><% for (const d of ['1h', '1d', '7d', '30d', 'forever']) { %><option value="<%= d %>" <%= d === '1d' ? 'selected' : '' %>><%= t('admin.dur_' + d) %></option><% } %></select></div>
+          </div>
+          <div class="field"><label for="s-reason"><%= t('admin.reason') %></label><input id="s-reason" name="reason" type="text" maxlength="300" required></div>
+          <button class="btn btn-danger btn-block btn-sm"><%= t('admin.apply') %></button>
+        </form>
+        <% if (isAdmin) { %>
+          <form method="post" action="/admin/users/<%= profile.id %>/role" class="form form-tight">
+            <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="back" value="profile">
+            <div class="field"><label for="s-role"><%= t('admin.role') %></label>
+              <select id="s-role" name="role"><% for (const r of ['member', 'premium', 'support', 'moderator', 'admin']) { %><option value="<%= r %>" <%= profile.role === r ? 'selected' : '' %>><%= t('role.' + r) %></option><% } %></select></div>
+            <button class="btn btn-ghost btn-block btn-sm"><%= t('admin.set_role') %></button>
+          </form>
+        <% } %>
+        <% if (history.length > 0) { %>
+          <ul class="loglist">
+            <% for (const h of history) { %>
+              <li><b><%= t('log.' + h.action) %></b> <%= h.detail %><small><%= h.moderator || '—' %> · <%- when(h.created_at) %></small></li>
+            <% } %>
+          </ul>
+        <% } %>
+      </section>
+    <% } %>
+    <% if (isAdmin) { %>
+      <section class="card card-mod">
+        <h2 class="card-title"><%- icon('shield') %><%= t('admin.badges') %></h2>
+        <% const owned = String(profile.badges || '').split(','); %>
+        <form method="post" action="/admin/users/<%= profile.id %>/badges" class="form form-tight">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <% for (const b of BADGES) { %>
+            <label class="check"><input type="checkbox" name="badges" value="<%= b %>"<%= owned.includes(b) ? ' checked' : '' %>><span><%= t('badge.' + b) %></span></label>
+          <% } %>
+          <button class="btn btn-ghost btn-block btn-sm"><%= t('admin.set_badges') %></button>
+        </form>
+      </section>
+    <% } %>
+  </aside>
+</div>
+
+<%- include('partials/foot') %>

@@ -5,42 +5,82 @@
   <a href="README.en.md"><img src="docs/langues/en-off.png" alt="Read this page in English" width="150" /></a>
 </p>
 
-<img src="docs/banniere.png" alt="MicroCoaster Forum, page d'attente du forum communautaire" width="100%">
+<img src="docs/banniere.png" alt="MicroCoaster Forum" width="100%">
 
 </div>
 
-**Page d'attente du forum communautaire MicroCoaster : compte à rebours, bascule de langue, et rien de superflu.**
+**Le forum de la communauté MicroCoaster : discussions par forums, support par demandes privées, modération, en français et en anglais.**
 
-<img src="docs/sections/s01.png" alt="01 À quoi ça sert" width="100%">
+## À quoi ça sert
 
-Le forum n'est pas encore ouvert. En attendant, cette page tient la place : elle affiche le temps restant avant le lancement, explique ce qui arrive, et parle français ou anglais selon le visiteur.
+Le Discord sert à discuter en direct. Le forum garde ce qui doit rester : les réalisations, les guides, les réponses aux questions qui reviennent, et les échanges privés avec l'équipe pour une commande ou une garantie.
 
-C'est volontairement minuscule. Un serveur Express qui sert du statique, pas de framework côté client, pas d'étape de build. Un `npm start` et c'est en ligne.
+## Ce qu'il contient
 
-<img src="docs/sections/s02.png" alt="02 Contenu" width="100%">
+- **Forums** : catégories, sujets, réponses en Markdown, étiquettes (question, réalisation, guide…), sujets épinglés, verrouillés, résolus.
+- **Vie du forum** : réactions, mentions `@pseudo`, citations, images jointes, suivi de sujets, non-lus, notifications en direct, recherche plein texte.
+- **Support** : demandes privées numérotées (`MC-0001`), catégories, priorité, responsable, notes internes réservées à l'équipe, file d'attente.
+- **Modération** : signalements, silence et bannissement à durée, journal des actions, rôles (membre, premium, support, modération, équipe).
+- **Administration** : catégories et forums modifiables depuis le site.
+- **Interface** : français et anglais, thème clair et sombre, utilisable au téléphone.
 
-<img src="docs/schemas/contenu.png" alt="server.js : serveur Express, il sert le dossier public et répond sur la racine. public/index.html : la page elle-même. public/css/style.css : les styles. public/js/countdown.js : le compte à rebours jusqu'à la date de lancement. public/js/i18n.js : la traduction français-anglais, par attributs data-i18n." width="100%">
-
-<img src="docs/sections/s03.png" alt="03 Lancer en local" width="100%">
+## Lancer en local
 
 ```bash
 npm install
+npm run demo   # facultatif : membres, sujets et demandes fictifs
 npm start
 ```
 
-Le serveur écoute sur `http://localhost:3000`, ou sur `PORT` si la variable est définie.
+Le forum écoute sur `http://localhost:3000`, ou sur `PORT`. Il faut Node.js 22.13 ou plus récent : la base SQLite est celle fournie avec Node, il n'y a rien d'autre à installer.
 
-<img src="docs/sections/s04.png" alt="04 Changer la date" width="100%">
+`npm run demo` ne remplit qu'une base vide et refuse de tourner en production. Il affiche le mot de passe commun des comptes fictifs.
 
-La date de lancement est définie dans `public/js/countdown.js`. Le message de démarrage de `server.js` l'affiche aussi : pensez à mettre les deux d'accord, sinon la console annonce une date et la page en compte une autre.
+## Mettre en ligne
 
-<img src="docs/sections/s05.png" alt="05 Ajouter une langue" width="100%">
+Copiez `.env.example` vers votre configuration et réglez au moins :
 
-`public/js/i18n.js` contient un dictionnaire par code de langue. Ajoutez une entrée, reprenez les mêmes clés que celles portées par les attributs `data-i18n` du HTML, et la bascule la prendra en compte.
+| Variable | Rôle |
+| --- | --- |
+| `NODE_ENV=production` | cookies sécurisés, cache des pages |
+| `PUBLIC_URL` | adresse du forum, pour refuser les requêtes venues d'ailleurs |
+| `ADMIN_EMAIL` | le compte qui s'inscrit avec cette adresse devient administrateur |
+| `TRUST_PROXY=1` | derrière nginx, Caddy ou Cloudflare |
+| `DATA_DIR` | dossier de la base et des images envoyées |
 
-Une clé oubliée ne casse rien, elle laisse simplement le texte d'origine à sa place. C'est voulu : une page d'attente à moitié traduite vaut mieux qu'une page vide.
+Tout ce qu'il faut sauvegarder tient dans `DATA_DIR` : le fichier `forum.db` et le dossier `uploads/`.
 
-Écrit en Node.js 18 et Express 4.18. Licence MIT.
+## Organisation du code
+
+| Chemin | Contenu |
+| --- | --- |
+| `server.js` | démarrage et arrêt propre |
+| `src/app.js` | application Express, en-têtes de sécurité, erreurs |
+| `src/schema.sql`, `src/db.js` | schéma et accès à la base |
+| `src/auth.js` | mots de passe, sessions, rôles, limitation de débit |
+| `src/forum.js` | sujets, messages, réactions, notifications, compteurs |
+| `src/markdown.js` | rendu sûr des messages |
+| `src/live.js` | temps réel (Server-Sent Events) |
+| `src/routes/` | une route par domaine : forums, sujets, membres, support, modération |
+| `views/`, `public/` | pages EJS, feuille de style, script du navigateur |
+| `locales/` | textes français et anglais |
+
+## Tests
+
+```bash
+npm test
+```
+
+## Ce qui n'est pas encore là
+
+- L'envoi d'e-mails : pas de vérification d'adresse ni de mot de passe oublié. Un membre qui perd son mot de passe doit passer par l'équipe.
+- La connexion avec un compte de la Web App ou de Discord.
+
+## Identité visuelle
+
+Polices hébergées avec le forum : Bricolage Grotesque (titres), Instrument Sans (texte), JetBrains Mono (cotes et références). Les photos viennent du site officiel ; leur provenance est notée dans `public/img/photos/SOURCES.md` et `scripts/photos.py` les redimensionne et les convertit.
+
+Écrit en Node.js et Express. Licence MIT.
 
 ---
 

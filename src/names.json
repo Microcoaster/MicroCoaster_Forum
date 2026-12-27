@@ -1,0 +1,240 @@
+{
+  "Trains & tracks": {
+    "de": "Züge & Schienen",
+    "es": "Trenes y vías",
+    "it": "Treni e binari",
+    "nl": "Treinen & banen",
+    "pt": "Comboios e carris"
+  },
+  "Modules & electronics": {
+    "de": "Module & Elektronik",
+    "es": "Módulos y electrónica",
+    "it": "Moduli ed elettronica",
+    "nl": "Modules & elektronica",
+    "pt": "Módulos e eletrónica"
+  },
+  "Community": {
+    "de": "Community",
+    "es": "Comunidad",
+    "it": "Community",
+    "nl": "Community",
+    "pt": "Comunidade"
+  },
+  "Announcements": {
+    "de": "Ankündigungen",
+    "es": "Anuncios",
+    "it": "Annunci",
+    "nl": "Aankondigingen",
+    "pt": "Anúncios"
+  },
+  "News, releases and official word from the team.": {
+    "de": "Neuigkeiten, Veröffentlichungen und offizielle Infos vom Team.",
+    "es": "Novedades, lanzamientos y comunicados oficiales del equipo.",
+    "it": "Novità, uscite e comunicazioni ufficiali del team.",
+    "nl": "Nieuws, releases en officiële berichten van het team.",
+    "pt": "Novidades, lançamentos e comunicados oficiais da equipa."
+  },
+  "Introductions": {
+    "de": "Vorstellungen",
+    "es": "Presentaciones",
+    "it": "Presentazioni",
+    "nl": "Voorstellen",
+    "pt": "Apresentações"
+  },
+  "New here? Say hello and show us your setup.": {
+    "de": "Neu hier? Sag Hallo und zeig uns dein Setup.",
+    "es": "¿Nuevo por aquí? Saluda y enséñanos tu montaje.",
+    "it": "Nuovo qui? Saluta e mostraci il tuo setup.",
+    "nl": "Nieuw hier? Zeg hallo en laat je opstelling zien.",
+    "pt": "Novo por aqui? Diga olá e mostre-nos a sua montagem."
+  },
+  "Ideas & feedback": {
+    "de": "Ideen & Feedback",
+    "es": "Ideas y comentarios",
+    "it": "Idee e feedback",
+    "nl": "Ideeën & feedback",
+    "pt": "Ideias e feedback"
+  },
+  "What you would like to see next, for the products and for this forum.": {
+    "de": "Was du dir als Nächstes wünschst, für die Produkte und für dieses Forum.",
+    "es": "Lo que te gustaría ver a continuación, en los productos y en este foro.",
+    "it": "Cosa vorresti vedere in futuro, per i prodotti e per questo forum.",
+    "nl": "Wat je hierna graag wilt zien, voor de producten en voor dit forum.",
+    "pt": "O que gostaria de ver a seguir, nos produtos e neste fórum."
+  },
+  "The next train, in H0 scale: news, questions, expectations.": {
+    "de": "Der nächste Zug, im Maßstab H0: Neuigkeiten, Fragen, Erwartungen.",
+    "es": "El próximo tren, a escala H0: novedades, preguntas, expectativas.",
+    "it": "Il prossimo treno, in scala H0: novità, domande, aspettative.",
+    "nl": "De volgende trein, op schaal H0: nieuws, vragen, verwachtingen.",
+    "pt": "O próximo comboio, à escala H0: novidades, perguntas, expectativas."
+  },
+  "The 1:78 generation: kits, expansions, spare parts and upkeep.": {
+    "de": "Die Generation in 1:78: Bausätze, Erweiterungen, Ersatzteile und Pflege.",
+    "es": "La generación 1:78: kits, ampliaciones, repuestos y mantenimiento.",
+    "it": "La generazione 1:78: kit, espansioni, ricambi e manutenzione.",
+    "nl": "De generatie in 1:78: bouwpakketten, uitbreidingen, onderdelen en onderhoud.",
+    "pt": "A geração 1:78: kits, expansões, peças de substituição e manutenção."
+  },
+  "Layouts & track design": {
+    "de": "Layouts & Streckenplanung",
+    "es": "Trazados y diseño de vías",
+    "it": "Tracciati e progettazione",
+    "nl": "Lay-outs & baanontwerp",
+    "pt": "Traçados e desenho de pista"
+  },
+  "Lifts, drops, curves: designing a layout that runs.": {
+    "de": "Lifte, Abfahrten, Kurven: ein Layout entwerfen, das läuft.",
+    "es": "Subidas, caídas, curvas: diseñar un trazado que funcione.",
+    "it": "Salite, discese, curve: progettare un tracciato che funziona.",
+    "nl": "Liften, afdalingen, bochten: een lay-out ontwerpen die rijdt.",
+    "pt": "Subidas, descidas, curvas: desenhar um traçado que funcione."
+  },
+  "3D printing": {
+    "de": "3D-Druck",
+    "es": "Impresión 3D",
+    "it": "Stampa 3D",
+    "nl": "3D-printen",
+    "pt": "Impressão 3D"
+  },
+  "Everything you print for your coasters: parts, supports, scenery, files, settings and materials.": {
+    "de": "Alles, was du für deine Coaster druckst: Teile, Stützen, Deko, Dateien, Einstellungen und Materialien.",
+    "es": "Todo lo que imprimes para tus coasters: piezas, soportes, decorados, archivos, ajustes y materiales.",
+    "it": "Tutto ciò che stampi per i tuoi coaster: pezzi, supporti, scenografie, file, impostazioni e materiali.",
+    "nl": "Alles wat je print voor je coasters: onderdelen, steunen, decor, bestanden, instellingen en materialen.",
+    "pt": "Tudo o que imprime para os seus coasters: peças, suportes, cenários, ficheiros, definições e materiais."
+  },
+  "Getting the train up the hill and out of the station.": {
+    "de": "Den Zug den Hügel hinauf und aus der Station bringen.",
+    "es": "Subir el tren por la colina y sacarlo de la estación.",
+    "it": "Portare il treno in cima e fuori dalla stazione.",
+    "nl": "De trein de heuvel op en het station uit krijgen.",
+    "pt": "Levar o comboio ao cimo e para fora da estação."
+  },
+  "Track switches, positions and timing.": {
+    "de": "Weichen, Positionen und Timing.",
+    "es": "Cambios de vía, posiciones y sincronización.",
+    "it": "Scambi, posizioni e tempi.",
+    "nl": "Wissels, posities en timing.",
+    "pt": "Agulhas, posições e sincronização."
+  },
+  "Effects: smoke, audio, light": {
+    "de": "Effekte: Rauch, Audio, Licht",
+    "es": "Efectos: humo, audio, luz",
+    "it": "Effetti: fumo, audio, luci",
+    "nl": "Effecten: rook, audio, licht",
+    "pt": "Efeitos: fumo, áudio, luz"
+  },
+  "Smoke Machine, Audio Module and LED strips.": {
+    "de": "Smoke Machine, Audio Module und LED-Streifen.",
+    "es": "Smoke Machine, Audio Module y tiras LED.",
+    "it": "Smoke Machine, Audio Module e strisce LED.",
+    "nl": "Smoke Machine, Audio Module en ledstrips.",
+    "pt": "Smoke Machine, Audio Module e fitas LED."
+  },
+  "Web App & timelines": {
+    "de": "Web App & Timelines",
+    "es": "Web App y líneas de tiempo",
+    "it": "Web App e timeline",
+    "nl": "Web App & tijdlijnen",
+    "pt": "Web App e linhas de tempo"
+  },
+  "Controlling your modules and writing sequences.": {
+    "de": "Module steuern und Abläufe schreiben.",
+    "es": "Controlar tus módulos y escribir secuencias.",
+    "it": "Controllare i moduli e scrivere sequenze.",
+    "nl": "Je modules besturen en sequenties schrijven.",
+    "pt": "Controlar os módulos e escrever sequências."
+  },
+  "ESP32 & tinkering": {
+    "de": "ESP32 & Basteln",
+    "es": "ESP32 y bricolaje",
+    "it": "ESP32 e fai da te",
+    "nl": "ESP32 & knutselen",
+    "pt": "ESP32 e bricolage"
+  },
+  "Firmware, Wi-Fi, wiring and home-made builds.": {
+    "de": "Firmware, WLAN, Verkabelung und Eigenbauten.",
+    "es": "Firmware, Wi-Fi, cableado y montajes caseros.",
+    "it": "Firmware, Wi-Fi, cablaggio e progetti fatti in casa.",
+    "nl": "Firmware, wifi, bedrading en zelfbouw.",
+    "pt": "Firmware, Wi-Fi, cablagem e montagens caseiras."
+  },
+  "Showcase": {
+    "de": "Galerie",
+    "es": "Galería",
+    "it": "Vetrina",
+    "nl": "Showcase",
+    "pt": "Galeria"
+  },
+  "Photos and videos of your coasters, finished or in progress.": {
+    "de": "Fotos und Videos deiner Coaster, fertig oder im Bau.",
+    "es": "Fotos y vídeos de tus coasters, terminados o en construcción.",
+    "it": "Foto e video dei tuoi coaster, finiti o in costruzione.",
+    "nl": "Foto's en video's van je coasters, af of in aanbouw.",
+    "pt": "Fotos e vídeos dos seus coasters, terminados ou em construção."
+  },
+  "Help": {
+    "de": "Hilfe",
+    "es": "Ayuda",
+    "it": "Aiuto",
+    "nl": "Hulp",
+    "pt": "Ajuda"
+  },
+  "A question, a snag? The community answers.": {
+    "de": "Eine Frage, ein Problem? Die Community antwortet.",
+    "es": "¿Una duda, un problema? La comunidad responde.",
+    "it": "Una domanda, un intoppo? La community risponde.",
+    "nl": "Een vraag, een probleem? De community antwoordt.",
+    "pt": "Uma dúvida, um problema? A comunidade responde."
+  },
+  "Parks & rides": {
+    "de": "Parks & Bahnen",
+    "es": "Parques y atracciones",
+    "it": "Parchi e attrazioni",
+    "nl": "Parken & attracties",
+    "pt": "Parques e atrações"
+  },
+  "The real coasters, the ones that inspire us.": {
+    "de": "Die echten Achterbahnen, die uns inspirieren.",
+    "es": "Las montañas rusas de verdad, las que nos inspiran.",
+    "it": "Le montagne russe vere, quelle che ci ispirano.",
+    "nl": "De echte achtbanen, die ons inspireren.",
+    "pt": "As montanhas-russas a sério, as que nos inspiram."
+  },
+  "Off topic": {
+    "de": "Off-Topic",
+    "es": "Fuera de tema",
+    "it": "Fuori tema",
+    "nl": "Off-topic",
+    "pt": "Fora do tema"
+  },
+  "Everything else, kept friendly.": {
+    "de": "Alles andere, in freundlichem Ton.",
+    "es": "Todo lo demás, con buen ambiente.",
+    "it": "Tutto il resto, in un clima cordiale.",
+    "nl": "Al het andere, in een vriendelijke sfeer.",
+    "pt": "Tudo o resto, com bom ambiente."
+  },
+  "The originals: the very first kit and its parts.": {
+    "de": "Die Originale: der allererste Bausatz und seine Teile.",
+    "es": "Los originales: el primer kit y sus piezas.",
+    "it": "Gli originali: il primissimo kit e i suoi pezzi.",
+    "nl": "De originelen: het allereerste bouwpakket en de onderdelen.",
+    "pt": "Os originais: o primeiro kit e as suas peças."
+  },
+  "Community builds": {
+    "de": "Community-Projekte",
+    "es": "Proyectos de la comunidad",
+    "it": "Progetti della community",
+    "nl": "Communityprojecten",
+    "pt": "Projetos da comunidade"
+  },
+  "Coasters designed and built by makers on their own, outside the MicroCoaster system: prints, videos, work in progress.": {
+    "de": "Coaster, die Bastler selbst entworfen und gebaut haben, außerhalb des MicroCoaster-Systems: Drucke, Videos, laufende Projekte.",
+    "es": "Coasters diseñados y construidos por los propios aficionados, fuera del sistema MicroCoaster: impresiones, vídeos, proyectos en curso.",
+    "it": "Coaster progettati e costruiti dagli appassionati, fuori dal sistema MicroCoaster: stampe, video, lavori in corso.",
+    "nl": "Coasters die makers zelf hebben ontworpen en gebouwd, buiten het MicroCoaster-systeem: prints, video's, projecten in aanbouw.",
+    "pt": "Coasters concebidos e construídos pelos próprios entusiastas, fora do sistema MicroCoaster: impressões, vídeos, projetos em curso."
+  }
+}

@@ -1,0 +1,67 @@
+<%- include('partials/head') %>
+<% const first = !editing || editing.post.is_first; %>
+
+<nav class="crumbs" aria-label="<%= t('site.breadcrumb') %>">
+  <a href="/"><%= t('nav.forums') %></a><span>/</span>
+  <a href="/f/<%= board.slug %>"><%= loc(board, 'name') %></a>
+  <% if (editing) { %><span>/</span><a href="<%= threadUrl(editing.thread) %>"><%= editing.thread.title %></a><% } %>
+</nav>
+
+<header class="compose-head">
+  <p class="kicker kicker-dark"><span class="kicker-dot"></span><%= t('thread.posting_in') %> <%= loc(board, 'name') %></p>
+  <h1><%= editing ? t('post.edit') : t('thread.new') %></h1>
+</header>
+
+<div class="compose">
+  <form method="post" class="form card compose-form" <% if (!editing) { %>data-draft="new-<%= board.slug %>"<% } %>>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+    <% if (first) { %>
+      <div class="field">
+        <label for="title"><%= t('thread.title_field') %></label>
+        <input id="title" class="input-title" name="title" type="text" value="<%= values.title || '' %>" maxlength="120" required autofocus
+          placeholder="<%= t('thread.title_placeholder') %>" <% if (errors.title) { %>aria-invalid="true" aria-describedby="title-err"<% } %>>
+        <% if (errors.title) { %><p class="field-error" id="title-err"><%= errors.title %></p><% } %>
+      </div>
+
+      <fieldset class="field">
+        <legend><%= t('thread.label_field') %></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="label" value="" <%= !values.label ? 'checked' : '' %>><span><%= t('label.none') %></span></label>
+          <% for (const l of LABELS.filter((name) => name !== 'news' || isStaff)) { %>
+            <% if (l !== 'news' || isStaff) { %>
+              <label class="chip"><input type="radio" name="label" value="<%= l %>" <%= values.label === l ? 'checked' : '' %>><%- icon(({ question: 'help', showcase: 'camera', wip: 'track', guide: 'bulb', idea: 'spark', bug: 'flag', news: 'megaphone' })[l]) %><span><%= t('label.' + l) %></span></label>
+            <% } %>
+          <% } %>
+        </div>
+      </fieldset>
+    <% } %>
+
+    <div class="field">
+      <label for="body"><%= t('post.body_field') %></label>
+      <%- include('partials/editor', { value: values.body, rows: 14, error: errors.body }) %>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="<%= editing ? threadUrl(editing.thread) : '/f/' + board.slug %>"><%= t('form.cancel') %></a>
+      <button class="btn btn-accent btn-go"><%= editing ? t('form.save') : t('thread.publish') %><%- icon('go') %></button>
+    </div>
+  </form>
+
+  <aside class="compose-side">
+    <section class="card card-help">
+      <% if (forumPhoto(board.slug)) { %><div class="card-pic"><%- photo(forumPhoto(board.slug), { sizes: '340px' }) %></div><% } %>
+      <div class="card-help-in">
+        <h2 class="card-title"><%= t('thread.tips_title') %></h2>
+        <ol class="tips">
+          <li><%= t('thread.tip_1') %></li>
+          <li><%= t('thread.tip_2') %></li>
+          <li><%= t('thread.tip_3') %></li>
+          <li><%= t('thread.tip_4') %></li>
+        </ol>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<%- include('partials/foot') %>

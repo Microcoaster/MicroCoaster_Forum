@@ -1,0 +1,12 @@
+<header class="pagehead">
+  <span class="pagehead-ico"><%- icon('shield') %></span>
+  <div><h1><%= t('admin.title') %></h1><p><%= t('admin.lead') %></p></div>
+</header>
+<nav class="tabs" aria-label="<%= t('admin.title') %>">
+  <a class="<%= tab === 'dashboard' ? 'on' : '' %>" href="/admin"><%= t('admin.dashboard') %></a>
+  <a class="<%= tab === 'reports' ? 'on' : '' %>" href="/admin/reports"><%= t('admin.reports') %><% if (openReports) { %><span class="count"><%= openReports %></span><% } %></a>
+  <a class="<%= tab === 'users' ? 'on' : '' %>" href="/admin/users"><%= t('admin.users') %></a>
+  <% if (isAdmin) { %><a class="<%= tab === 'structure' ? 'on' : '' %>" href="/admin/structure"><%= t('admin.structure') %></a><% } %>
+  <% if (isAdmin) { %><a class="<%= tab === 'codes' ? 'on' : '' %>" href="/admin/codes"><%= t('warranty.admin_tab') %></a><% } %>
+  <a class="<%= tab === 'log' ? 'on' : '' %>" href="/admin/log"><%= t('admin.log') %></a>
+</nav>

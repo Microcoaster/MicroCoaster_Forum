@@ -2,45 +2,70 @@
 
 <p>
   <a href="README.md"><img src="docs/langues/fr-off.png" alt="Lire cette page en français" width="150" /></a>
-  <img src="docs/langues/en-on.png" alt="English, page shown" width="150" />
+  <img src="docs/langues/en-on.png" alt="English, current page" width="150" />
 </p>
 
-<img src="docs/en/banniere.png" alt="MicroCoaster Forum, the holding page for the community forum" width="100%">
+<img src="docs/en/banniere.png" alt="MicroCoaster Forum" width="100%">
 
 </div>
 
-**The holding page for the MicroCoaster community forum: a countdown, a language switch, and nothing surplus.**
+**The MicroCoaster community forum: boards and threads, private support requests, moderation, in French and English.**
 
-<img src="docs/en/sections/s01.png" alt="01 What it is for" width="100%">
+## What it is for
 
-The forum is not open yet. In the meantime, this page holds the spot: it shows the time left before launch, explains what is coming, and speaks French or English depending on the visitor.
+Discord is for live chat. The forum keeps what should last: showcases, guides, answers to recurring questions, and private conversations with the team about an order or a warranty.
 
-It is deliberately tiny. An Express server serving static files, no client-side framework, no build step. One `npm start` and it is live.
+## What it includes
 
-<img src="docs/en/sections/s02.png" alt="02 Contents" width="100%">
+- **Forums**: categories, threads, Markdown replies, labels (question, showcase, guide…), pinned, locked and solved threads.
+- **Community**: reactions, `@username` mentions, quotes, image attachments, thread following, unread tracking, live notifications, full-text search.
+- **Support**: numbered private requests (`MC-0001`), categories, priority, owner, internal notes for the team only, a queue.
+- **Moderation**: reports, timed mutes and bans, action log, roles (member, premium, support, moderator, team).
+- **Administration**: categories and forums editable from the site.
+- **Interface**: French and English, light and dark themes, usable on a phone.
 
-<img src="docs/en/schemas/contenu.png" alt="server.js: an Express server, it serves the public folder and answers on the root. public/index.html: the page itself. public/css/style.css: the styles. public/js/countdown.js: the countdown to the launch date. public/js/i18n.js: the French to English translation, through data-i18n attributes." width="100%">
-
-<img src="docs/en/sections/s03.png" alt="03 Running it locally" width="100%">
+## Run locally
 
 ```bash
 npm install
+npm run demo   # optional: sample members, threads and requests
 npm start
 ```
 
-The server listens on `http://localhost:3000`, or on `PORT` if the variable is set.
+The forum listens on `http://localhost:3000`, or on `PORT`. It needs Node.js 22.13 or newer: the SQLite database ships with Node, so there is nothing else to install.
 
-<img src="docs/en/sections/s04.png" alt="04 Changing the date" width="100%">
+`npm run demo` only fills an empty database and refuses to run in production. It prints the shared password of the sample accounts.
 
-The launch date is set in `public/js/countdown.js`. The startup message in `server.js` prints it too: remember to keep the two in step, otherwise the console announces one date while the page counts down to another.
+## Deploy
 
-<img src="docs/en/sections/s05.png" alt="05 Adding a language" width="100%">
+Copy `.env.example` into your configuration and set at least:
 
-`public/js/i18n.js` holds one dictionary per language code. Add an entry, reuse the same keys as the `data-i18n` attributes in the HTML, and the switch will pick it up.
+| Variable | Purpose |
+| --- | --- |
+| `NODE_ENV=production` | secure cookies, view cache |
+| `PUBLIC_URL` | the forum address, used to reject requests from other sites |
+| `ADMIN_EMAIL` | the account that signs up with this address becomes administrator |
+| `TRUST_PROXY=1` | behind nginx, Caddy or Cloudflare |
+| `DATA_DIR` | folder for the database and uploaded images |
 
-A missing key breaks nothing, it simply leaves the original text where it is. That is deliberate: a half-translated holding page beats an empty one.
+Everything to back up lives in `DATA_DIR`: the `forum.db` file and the `uploads/` folder.
 
-Written in Node.js 18 and Express 4.18. MIT licence.
+## Tests
+
+```bash
+npm test
+```
+
+## Not there yet
+
+- Email: no address verification and no password reset. A member who loses their password has to go through the team.
+- Signing in with a Web App or Discord account.
+
+## Visual identity
+
+Fonts are hosted with the forum: Bricolage Grotesque (headings), Instrument Sans (text), JetBrains Mono (figures and references). Photos come from the official site; their origin is listed in `public/img/photos/SOURCES.md` and `scripts/photos.py` resizes and converts them.
+
+Written in Node.js and Express. MIT licence.
 
 ---
 

@@ -1,0 +1,72 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-nav') %>
+
+<% if (fresh.length) { %>
+  <section class="card codes-fresh" role="status">
+    <h2 class="card-title"><%= t('warranty.fresh_title', { count: fresh.length, n: fresh.length }) %></h2>
+    <p class="small muted"><%= t('warranty.fresh_hint') %></p>
+    <div class="tablewrap">
+      <table class="table">
+        <thead><tr><th><%= t('warranty.order') %></th><th><%= t('warranty.code') %></th></tr></thead>
+        <tbody>
+          <% for (const row of fresh) { %><tr><td><%= row.orderRef %></td><td class="mono codes-code"><%= row.code %></td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% } %>
+
+<div class="layout">
+  <div>
+    <dl class="tiles">
+      <div class="tile"><dt><%= t('warranty.total') %></dt><dd><%= num(totals.n || 0) %></dd></div>
+      <div class="tile"><dt><%= t('warranty.state_used') %></dt><dd><%= num(totals.used || 0) %></dd></div>
+      <div class="tile"><dt><%= t('warranty.state_free') %></dt><dd><%= num((totals.n || 0) - (totals.used || 0) - (totals.revoked || 0)) %></dd></div>
+    </dl>
+    <% if (codes.length === 0) { %>
+      <div class="empty"><%- icon('shield') %><h2><%= t('warranty.none') %></h2><p><%= t('warranty.none_hint') %></p></div>
+    <% } else { %>
+      <div class="tablewrap">
+        <table class="table">
+          <thead><tr><th><%= t('warranty.order') %></th><th><%= t('warranty.code') %></th><th><%= t('warranty.state') %></th><th><%= t('warranty.created') %></th><th></th></tr></thead>
+          <tbody>
+            <% for (const c of codes) { %>
+              <tr>
+                <td><%= c.order_ref || '—' %></td>
+                <td class="mono">…<%= c.hint %></td>
+                <td>
+                  <% if (c.revoked_at) { %><span class="muted"><%= t('warranty.state_revoked') %></span>
+                  <% } else if (c.username) { %><%- userLink(c.username, c.role) %> <span class="muted small"><%- when(c.used_at) %></span>
+                  <% } else { %><%= t('warranty.state_free') %><% } %>
+                </td>
+                <td><%- when(c.created_at) %></td>
+                <td class="num">
+                  <% if (!c.revoked_at) { %>
+                    <form method="post" action="/admin/codes/<%= c.id %>/revoke" data-confirm="<%= t('warranty.revoke_confirm') %>">
+                      <input type="hidden" name="_csrf" value="<%= csrf %>">
+                      <button class="btn btn-ghost btn-sm"><%= t('warranty.revoke') %></button>
+                    </form>
+                  <% } %>
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+  <aside class="layout-side">
+    <form method="post" action="/admin/codes" class="card form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <h2 class="card-title"><%= t('warranty.generate') %></h2>
+      <div class="field">
+        <label for="orders"><%= t('warranty.orders') %></label>
+        <textarea id="orders" name="orders" rows="6" required placeholder="#1042&#10;#1043"></textarea>
+        <p class="small muted"><%= t('warranty.orders_help') %></p>
+      </div>
+      <button class="btn btn-accent btn-block"><%= t('warranty.generate') %></button>
+    </form>
+  </aside>
+</div>
+
+<%- include('../partials/foot') %>

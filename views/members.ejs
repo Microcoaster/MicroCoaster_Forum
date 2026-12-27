@@ -1,0 +1,60 @@
+<%- include('partials/head') %>
+
+<header class="banner">
+  <div class="banner-media" aria-hidden="true"><%- photo('c-build', { sizes: '(max-width: 760px) 100vw, 900px', eager: true }) %></div>
+  <div class="banner-text">
+    <p class="kicker"><span class="kicker-dot"></span><%= t('home.members') %></p>
+    <h1><%= t('nav.members') %></h1>
+    <p><%= t('members.lead') %></p>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="seg">
+    <% for (const s of ['active', 'posts', 'reputation', 'new']) { %>
+      <a class="<%= sort === s ? 'on' : '' %>" href="<%= withQuery(req, { sort: s === 'active' ? null : s, page: null }) %>"><%= t('members.sort_' + s) %></a>
+    <% } %>
+  </div>
+  <form class="searchbox searchbox-inline" action="/members">
+    <%- icon('search') %>
+    <input type="search" name="q" value="<%= q %>" placeholder="<%= t('members.search') %>" aria-label="<%= t('members.search') %>" maxlength="30">
+    <% if (sort !== 'active') { %><input type="hidden" name="sort" value="<%= sort %>"><% } %>
+  </form>
+</div>
+
+<% if (members.length === 0) { %>
+  <div class="empty"><%- icon('users') %><h2><%= t('members.none') %></h2><% if (q) { %><a class="btn btn-ghost" href="/members"><%= t('members.reset') %></a><% } %></div>
+<% } else { %>
+  <ul class="mgrid">
+    <% for (const m of members) { %>
+      <li>
+        <a class="mcard" href="/u/<%= m.username %>">
+          <span class="mcard-av"><%- avatar(m.username, m.avatar, 'lg') %><% if (m.last_seen_at > onlineSince) { %><span class="led on" title="<%= t('user.online') %>"></span><% } %></span>
+          <span class="mcard-main">
+            <span class="<%= userClass(m.username, m.role) %>"><%= m.username %></span>
+            <%- roleBadge(m.role, m.badges) %>
+            <small><%= m.title || t('members.since', { date: shortDate(m.created_at) }) %></small>
+          </span>
+          <span class="mcard-stats">
+            <span class="stat"><b><%= compact(m.post_count) %></b><%= t('forum.posts_label', { count: m.post_count }) %></span>
+            <span class="stat"><b><%= compact(m.reputation) %></b><%= t('user.reputation_short') %></span>
+          </span>
+        </a>
+      </li>
+    <% } %>
+  </ul>
+  <%- include('partials/pager', { page, pageCount }) %>
+<% } %>
+
+<% if (team.length && page === 1) { %>
+  <section class="teamrow" aria-labelledby="team-title">
+    <h2 class="card-title" id="team-title"><%= t('members.team') %></h2>
+    <ul>
+      <% for (const m of team) { %>
+        <li><a class="teamchip" href="/u/<%= m.username %>"><%- avatar(m.username, m.avatar, 'sm') %><span class="<%= userClass(m.username, m.role) %>"><%= m.username %></span><%- roleBadge(m.role, m.badges) %></a></li>
+      <% } %>
+    </ul>
+  </section>
+<% } %>
+
+<%- include('partials/foot') %>

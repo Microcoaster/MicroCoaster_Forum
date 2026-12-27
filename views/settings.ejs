@@ -1,0 +1,89 @@
+<%- include('partials/head') %>
+
+<div class="narrow">
+  <h1 class="h-page"><%= t('settings.title') %></h1>
+
+  <section class="card">
+    <h2 class="card-title"><%= t('settings.avatar') %></h2>
+    <div class="avatar-edit" data-avatar data-error="<%= t('upload.invalid') %>">
+      <span data-avatar-view><%- avatar(user.username, user.avatar, 'xl') %></span>
+      <div>
+        <p class="small muted"><%= t('settings.avatar_help') %></p>
+        <div class="row">
+          <label class="btn btn-ghost btn-sm"><%- icon('image') %><%= t('settings.avatar_pick') %><input type="file" accept="image/png,image/jpeg,image/webp" hidden data-avatar-file></label>
+          <% if (user.avatar) { %>
+            <form method="post" action="/settings/avatar/remove">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button class="btn btn-ghost btn-sm"><%= t('settings.avatar_remove') %></button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <form method="post" action="/settings" class="form card">
+    <h2 class="card-title"><%= t('settings.profile') %></h2>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field-row">
+      <div class="field">
+        <label for="title"><%= t('settings.user_title') %></label>
+        <input id="title" name="title" type="text" value="<%= values.title %>" maxlength="40" placeholder="<%= t('settings.user_title_ph') %>">
+      </div>
+      <div class="field">
+        <label for="location"><%= t('settings.location') %></label>
+        <input id="location" name="location" type="text" value="<%= values.location %>" maxlength="40">
+      </div>
+    </div>
+    <div class="field">
+      <label for="bio"><%= t('settings.bio') %></label>
+      <textarea id="bio" name="bio" rows="5" maxlength="1000" aria-describedby="bio-help"><%= values.bio %></textarea>
+      <p class="field-help" id="bio-help"><%= t('settings.bio_help') %></p>
+    </div>
+    <fieldset class="field coverpick">
+      <legend><%= t('settings.cover') %></legend>
+      <div class="coverpick-grid">
+        <label><input type="radio" name="cover" value="" <%= !COVER_CHOICES.includes(values.cover) ? 'checked' : '' %>><span class="coverpick-auto"><%= t('settings.cover_auto') %></span></label>
+        <% for (const c of COVER_CHOICES) { %>
+          <label><input type="radio" name="cover" value="<%= c %>" <%= values.cover === c ? 'checked' : '' %> aria-label="<%= c %>"><%- thumb(c) %></label>
+        <% } %>
+      </div>
+      <p class="field-help"><%= t('settings.cover_help') %></p>
+    </fieldset>
+    <div class="field">
+      <label for="lang"><%= t('settings.lang') %></label>
+      <select id="lang" name="lang">
+        <% langs.forEach((l) => { %><option value="<%= l.code %>" <%= lang === l.code ? 'selected' : '' %>><%= l.name %></option><% }) %>
+      </select>
+    </div>
+    <div class="form-actions"><button class="btn"><%= t('form.save') %></button></div>
+  </form>
+
+  <form method="post" action="/settings/password" class="form card">
+    <h2 class="card-title"><%= t('settings.password') %></h2>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field">
+      <label for="current_password"><%= t('settings.current_password') %></label>
+      <input id="current_password" name="current_password" type="password" autocomplete="current-password" required>
+      <% if (errors.current_password) { %><p class="field-error" role="alert"><%= errors.current_password %></p><% } %>
+    </div>
+    <div class="field">
+      <label for="new_password"><%= t('settings.new_password') %></label>
+      <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="np-help">
+      <p class="field-help" id="np-help"><%= t('settings.password_help') %></p>
+      <% if (errors.new_password) { %><p class="field-error" role="alert"><%= errors.new_password %></p><% } %>
+    </div>
+    <div class="form-actions"><button class="btn"><%= t('settings.change_password') %></button></div>
+  </form>
+
+  <section class="card">
+    <h2 class="card-title"><%= t('settings.account') %></h2>
+    <dl class="kv">
+      <div><dt><%= t('auth.username') %></dt><dd><%= user.username %></dd></div>
+      <div><dt><%= t('auth.email') %></dt><dd><%= user.email %></dd></div>
+    </dl>
+    <p class="small muted"><%= t('settings.account_help') %></p>
+  </section>
+</div>
+
+<%- include('partials/foot') %>

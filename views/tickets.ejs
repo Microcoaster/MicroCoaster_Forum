@@ -1,0 +1,69 @@
+<%- include('partials/head') %>
+
+<header class="banner">
+  <div class="banner-media" aria-hidden="true"><%- photo('workshop', { sizes: '(max-width: 760px) 100vw, 900px', eager: true }) %></div>
+  <div class="banner-text">
+    <p class="kicker"><span class="kicker-dot"></span>Support</p>
+    <h1><%= view === 'queue' ? t('ticket.queue') : t('nav.my_tickets') %></h1>
+    <p><%= view === 'queue' ? t('ticket.queue_lead') : t('ticket.lead') %></p>
+  </div>
+  <a class="btn btn-accent" href="/tickets/new"><%- icon('plus') %><%= t('ticket.new') %></a>
+</header>
+
+<% if (staff && counts) { %>
+  <dl class="tiles">
+    <div class="tile"><dt><%= t('ticket.status_open') %></dt><dd><%= num(counts.open) %></dd><small><%= t('ticket.tile_open') %></small></div>
+    <div class="tile"><dt><%= t('ticket.status_pending') %></dt><dd><%= num(counts.pending) %></dd><small><%= t('ticket.tile_pending') %></small></div>
+    <div class="tile"><dt><%= t('ticket.status_answered') %></dt><dd><%= num(counts.answered) %></dd><small><%= t('ticket.tile_answered') %></small></div>
+    <div class="tile<%= counts.unassigned ? ' tile-warn' : '' %>"><dt><%= t('ticket.unassigned') %></dt><dd><%= num(counts.unassigned) %></dd><small><%= t('ticket.tile_unassigned') %></small></div>
+  </dl>
+<% } %>
+
+<div class="filters">
+  <% if (staff) { %>
+    <div class="seg">
+      <a class="<%= view === 'queue' ? 'on' : '' %>" href="/tickets"><%= t('ticket.queue') %></a>
+      <a class="<%= view === 'mine' ? 'on' : '' %>" href="/tickets?view=mine"><%= t('ticket.own') %></a>
+    </div>
+  <% } %>
+  <div class="chips">
+    <% for (const f of (view === 'queue' ? ['active', 'unassigned', 'assigned', 'closed', 'all'] : ['active', 'closed', 'all'])) { %>
+      <a class="chip<%= filter === f ? ' on' : '' %>" href="<%= withQuery(req, { filter: f === 'active' ? null : f }) %>"><%= t('ticket.filter_' + f) %></a>
+    <% } %>
+  </div>
+</div>
+
+<% if (tickets.length === 0) { %>
+  <div class="empty">
+    <%- icon('ticket') %>
+    <h2><%= view === 'queue' ? t('ticket.queue_empty') : t('ticket.none') %></h2>
+    <p><%= view === 'queue' ? t('ticket.queue_empty_hint') : t('ticket.none_hint') %></p>
+    <% if (view !== 'queue') { %><a class="btn" href="/tickets/new"><%= t('ticket.new') %></a><% } %>
+  </div>
+<% } else { %>
+  <ul class="krows">
+    <% for (const k of tickets) { %>
+      <li>
+        <a class="krow" href="/tickets/<%= k.id %>">
+          <span class="krow-ref"><%= ref(k.id) %></span>
+          <span class="krow-main">
+            <strong><%= k.subject %></strong>
+            <small>
+              <%= t('ticket.cat_' + k.category) %>
+              <% if (view === 'queue') { %> · <span class="<%= userClass(k.username, k.role) %>"><%= k.username %></span><% } %>
+              · <%= t('ticket.messages_n', { count: k.messages, n: k.messages }) %>
+              · <%- when(k.updated_at) %>
+            </small>
+          </span>
+          <span class="krow-tags">
+            <% if (k.priority !== 'medium') { %><span class="prio prio-<%= k.priority %>"><%= t('ticket.prio_' + k.priority) %></span><% } %>
+            <% if (staff) { %><span class="krow-assignee"><%= k.assignee || t('ticket.unassigned') %></span><% } %>
+            <span class="status status-<%= k.status %>"><%= t('ticket.status_' + k.status) %></span>
+          </span>
+        </a>
+      </li>
+    <% } %>
+  </ul>
+<% } %>
+
+<%- include('partials/foot') %>

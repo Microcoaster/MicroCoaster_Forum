@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-nav') %>
+
+<p class="lead"><%= t('admin.structure_lead') %></p>
+
+<% for (const c of board) { %>
+  <section class="card struct">
+    <form method="post" action="/admin/categories/<%= c.id %>" class="struct-cat">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field"><label for="c<%= c.id %>-fr"><%= t('admin.name_fr') %></label><input id="c<%= c.id %>-fr" name="name_fr" value="<%= c.name_fr %>" maxlength="60" required></div>
+      <div class="field"><label for="c<%= c.id %>-en"><%= t('admin.name_en') %></label><input id="c<%= c.id %>-en" name="name_en" value="<%= c.name_en %>" maxlength="60"></div>
+      <div class="field field-xs"><label for="c<%= c.id %>-pos"><%= t('admin.position') %></label><input id="c<%= c.id %>-pos" name="position" type="number" value="<%= c.position %>"></div>
+      <button class="btn btn-sm"><%= t('form.save') %></button>
+      <% if (c.forums.length === 0) { %><button class="btn btn-danger btn-sm" name="action" value="delete"><%= t('post.delete') %></button><% } %>
+    </form>
+
+    <% for (const f of c.forums) { %>
+      <details class="struct-forum">
+        <summary><%- icon(f.icon) %><b><%= loc(f, 'name') %></b><small>/f/<%= f.slug %> · <%= t('forum.threads_n', { count: f.thread_count, n: f.thread_count }) %></small></summary>
+        <form method="post" action="/admin/forums/<%= f.id %>" class="form form-tight">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <%- include('../partials/forum-fields', { f, board, pfx: 'f' + f.id }) %>
+          <div class="form-actions">
+            <button class="btn btn-danger btn-sm" name="action" value="delete" <%= f.thread_count ? 'disabled' : '' %> title="<%= f.thread_count ? t('admin.forum_not_empty') : '' %>"><%= t('post.delete') %></button>
+            <button class="btn btn-sm"><%= t('form.save') %></button>
+          </div>
+        </form>
+      </details>
+    <% } %>
+  </section>
+<% } %>
+
+<div class="twocol">
+  <form method="post" action="/admin/forums" class="form form-tight card">
+    <h2 class="card-title"><%= t('admin.add_forum') %></h2>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <%- include('../partials/forum-fields', { f: { icon: 'chat' }, board, pfx: 'new' }) %>
+    <div class="form-actions"><button class="btn btn-sm"><%- icon('plus') %><%= t('admin.add') %></button></div>
+  </form>
+
+  <form method="post" action="/admin/categories" class="form form-tight card">
+    <h2 class="card-title"><%= t('admin.add_category') %></h2>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field"><label for="nc-fr"><%= t('admin.name_fr') %></label><input id="nc-fr" name="name_fr" maxlength="60" required></div>
+    <div class="field"><label for="nc-en"><%= t('admin.name_en') %></label><input id="nc-en" name="name_en" maxlength="60"></div>
+    <div class="form-actions"><button class="btn btn-sm"><%- icon('plus') %><%= t('admin.add') %></button></div>
+  </form>
+</div>
+
+<%- include('../partials/foot') %>

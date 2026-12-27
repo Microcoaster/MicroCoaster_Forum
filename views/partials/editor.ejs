@@ -1,0 +1,31 @@
+<%# Éditeur Markdown. Attend : value, rows ; facultatif : placeholder, error, fieldId. %>
+<% const fid = locals.fieldId || 'body'; %>
+<div class="editor" data-editor>
+  <div class="editor-bar">
+    <div class="editor-tabs" role="tablist">
+      <button type="button" role="tab" class="on" data-tab="write" aria-selected="true"><%= t('editor.write') %></button>
+      <button type="button" role="tab" data-tab="preview" aria-selected="false"><%= t('editor.preview') %></button>
+    </div>
+    <div class="editor-tools" data-tools>
+      <button type="button" data-md="bold" title="<%= t('editor.bold') %> (Ctrl+B)" aria-label="<%= t('editor.bold') %>"><%- icon('bold') %></button>
+      <button type="button" data-md="italic" title="<%= t('editor.italic') %> (Ctrl+I)" aria-label="<%= t('editor.italic') %>"><%- icon('italic') %></button>
+      <button type="button" data-md="link" title="<%= t('editor.link') %> (Ctrl+K)" aria-label="<%= t('editor.link') %>"><%- icon('link') %></button>
+      <button type="button" data-md="quote" title="<%= t('editor.quote') %>" aria-label="<%= t('editor.quote') %>"><%- icon('quote') %></button>
+      <button type="button" data-md="code" title="<%= t('editor.code') %>" aria-label="<%= t('editor.code') %>"><%- icon('code') %></button>
+      <button type="button" data-md="list" title="<%= t('editor.list') %>" aria-label="<%= t('editor.list') %>"><%- icon('list') %></button>
+      <button type="button" data-md="image" title="<%= t('editor.image') %>" aria-label="<%= t('editor.image') %>"><%- icon('image') %></button>
+      <button type="button" data-md="video" title="<%= t('editor.video') %>" aria-label="<%= t('editor.video') %>"><%- icon('youtube') %></button>
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden data-file>
+    </div>
+  </div>
+  <textarea id="<%= fid %>" name="body" aria-label="<%= locals.label || locals.placeholder || t('editor.placeholder') %>" rows="<%= locals.rows || 8 %>" maxlength="20000" required
+    placeholder="<%= locals.placeholder || t('editor.placeholder') %>"
+    data-uploading="<%= t('editor.uploading') %>" data-upload-error="<%= t('upload.invalid') %>"
+    <% if (locals.error) { %>aria-invalid="true" aria-describedby="<%= fid %>-err"<% } %>><%= locals.value || '' %></textarea>
+  <div class="editor-preview md" data-preview hidden data-empty="<%= t('editor.empty_preview') %>"></div>
+  <div class="editor-foot">
+    <span><%= t('editor.hint') %></span>
+    <ul class="suggest" data-suggest hidden></ul>
+  </div>
+</div>
+<% if (locals.error) { %><p class="field-error" id="<%= fid %>-err"><%= error %></p><% } %>

@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+
+<div class="narrow">
+  <h1 class="h-page"><%= t('nav.search') %></h1>
+  <form class="bigsearch" action="/search" role="search">
+    <%- icon('search') %>
+    <input type="search" name="q" value="<%= q %>" placeholder="<%= t('search.placeholder_long') %>" aria-label="<%= t('nav.search') %>" maxlength="100" autofocus>
+    <button class="btn"><%= t('nav.search') %></button>
+  </form>
+
+  <% if (tooShort) { %>
+    <div class="empty">
+      <%- icon('search') %>
+      <h2><%= t('search.too_short') %></h2>
+    </div>
+  <% } else if (q && results.length === 0) { %>
+    <div class="empty">
+      <%- icon('search') %>
+      <h2><%= t('search.none', { q }) %></h2>
+      <p><%= t('search.none_hint') %></p>
+    </div>
+  <% } %>
+
+  <ul class="results">
+    <% for (const r of results) { %>
+      <li>
+        <a class="results-title" href="/p/<%= r.post_id %>"><%= r.title %></a>
+        <p><%= r.excerpt %></p>
+        <small>
+          <%- labelChip(r.label) %>
+          <%- userLink(r.username, r.role) %> · <%- when(r.created_at) %> ·
+          <a class="quiet" href="/f/<%= r.forum_slug %>"><%= loc(r, 'forum_name') %></a>
+          <% if (!r.is_first) { %> · <%= t('search.in_reply') %><% } %>
+        </small>
+      </li>
+    <% } %>
+  </ul>
+  <%- include('partials/pager', { page, hasMore }) %>
+</div>
+
+<%- include('partials/foot') %>

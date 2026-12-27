@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? title + ' · ' : '' %>MicroCoaster Forum</title>
+  <meta name="description" content="<%= description || t('site.description') %>">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:site_name" content="MicroCoaster Forum">
+  <meta property="og:type" content="<%= locals.ogType || 'website' %>">
+  <meta property="og:title" content="<%= title || 'MicroCoaster Forum' %>">
+  <meta property="og:description" content="<%= description || t('site.description') %>">
+  <meta property="og:image" content="<%= siteOrigin %><%= locals.ogImage || '/img/photos/hero-1400.webp' %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <% if (locals.canonical) { %><link rel="canonical" href="<%= siteOrigin %><%= canonical %>">
+  <meta property="og:url" content="<%= siteOrigin %><%= canonical %>"><% } %>
+  <link rel="alternate" type="application/atom+xml" title="MicroCoaster Forum" href="/feed.xml">
+  <meta name="csrf" content="<%= csrf %>">
+  <meta name="theme-color" content="#131416">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<%= assets['css/app.css'] %>">
+  <link rel="icon" href="/img/emblem-64.png?v=3" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/img/emblem-192.png?v=3">
+  <script src="<%= assets['js/theme.js'] %>"></script>
+  <script src="<%= assets['js/app.js'] %>" defer></script>
+</head>
+<body data-t-confirm="<%= t('form.confirm') %>" data-t-cancel="<%= t('form.cancel') %>" data-live="<%= liveChannels %>" data-user="<%= user ? user.id : '' %>">
+<a class="skip" href="#main"><%= t('site.skip') %></a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/" aria-label="MicroCoaster Forum">
+      <img class="brand-logo" src="<%= assets['img/logo.svg'] || '/img/logo.svg?v=2' %>" alt="MicroCoaster" width="243" height="18">
+      <span class="brand-tag">Forum</span>
+    </a>
+
+    <nav class="mainnav" aria-label="<%= t('nav.main') %>">
+      <a href="/" class="<%= nav === 'home' ? 'on' : '' %>"><%- icon('home') %><span><%= t('nav.forums') %></span></a>
+      <a href="/recent" class="<%= nav === 'recent' ? 'on' : '' %>"><%- icon('clock') %><span><%= t('nav.recent') %></span></a>
+      <a href="/members" class="<%= nav === 'members' ? 'on' : '' %>"><%- icon('users') %><span><%= t('nav.members') %></span></a>
+      <a href="/tickets" class="<%= nav === 'tickets' ? 'on' : '' %>"><%- icon('ticket') %><span><%= t('nav.tickets') %></span></a>
+      <% if (isMod) { %>
+        <a href="/admin" class="<%= nav === 'admin' ? 'on' : '' %>"><%- icon('shield') %><span><%= t('nav.admin') %></span></a>
+      <% } %>
+    </nav>
+
+    <form class="searchbox" action="/search" role="search">
+      <%- icon('search') %>
+      <input type="search" name="q" placeholder="<%= t('search.placeholder') %>" aria-label="<%= t('nav.search') %>" value="<%= locals.q && path === '/search' ? q : '' %>" maxlength="100">
+      <kbd>/</kbd>
+    </form>
+
+    <div class="topbar-end">
+      <a class="iconbtn show-s" href="/search" aria-label="<%= t('nav.search') %>"><%- icon('search') %></a>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="<%= t('site.theme') %>" title="<%= t('site.theme') %>">
+        <%- icon('sun', 'when-dark') %><%- icon('moon', 'when-light') %>
+      </button>
+      <% if (user) { %>
+        <a class="iconbtn bell" href="/notifications" aria-label="<%= t('nav.notifications') %>" title="<%= t('nav.notifications') %>">
+          <%- icon('bell') %>
+          <span class="count" data-unread <%= unread ? '' : 'hidden' %>><%= unread > 99 ? '99+' : unread %></span>
+        </a>
+        <details class="menu">
+          <summary aria-label="<%= t('nav.account') %>">
+            <%- avatar(user.username, user.avatar, 'sm') %>
+            <span class="menu-name"><%= user.username %></span>
+          </summary>
+          <div class="menu-pop">
+            <a href="/u/<%= user.username %>"><%- icon('user') %><%= t('nav.profile') %></a>
+            <a href="/settings"><%- icon('settings') %><%= t('nav.settings') %></a>
+            <a href="/tickets?view=mine"><%- icon('ticket') %><%= t('nav.my_tickets') %></a>
+            <a href="/activate"><%- icon('shield') %><%= t('warranty.short') %></a>
+            <details class="menu-langs">
+              <summary><%- icon('globe') %><span><%= t('nav.language') %></span><b><%= (langs.find((l) => l.code === lang) || {}).name || lang.toUpperCase() %></b></summary>
+              <form method="post" action="/lang">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input type="hidden" name="next" value="<%= req.originalUrl %>">
+                <% langs.forEach((l) => { %><button name="lang" value="<%= l.code %>" lang="<%= l.code %>" class="<%= lang === l.code ? 'on' : '' %>"<%- lang === l.code ? ' aria-current="true"' : '' %>><span class="langpick-code"><%= l.code.split('-').pop().toUpperCase() %></span><span class="langpick-name"><%= l.name %></span></button><% }) %>
+              </form>
+            </details>
+            <form method="post" action="/logout">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button class="menu-out"><%- icon('logout') %><%= t('nav.logout') %></button>
+            </form>
+          </div>
+        </details>
+      <% } else { %>
+        <details class="menu langpick" data-menu>
+          <summary class="langpick-btn" aria-label="<%= t('nav.language') %>" title="<%= t('nav.language') %>"><%- icon('globe') %><span><%= lang.toUpperCase() %></span></summary>
+          <form method="post" action="/lang" class="menu-pop langpick-pop">
+            <input type="hidden" name="next" value="<%= req.originalUrl %>">
+            <p class="langpick-title"><%= t('nav.language') %></p>
+            <% langs.forEach((l) => { %><button name="lang" value="<%= l.code %>" lang="<%= l.code %>" class="<%= lang === l.code ? 'on' : '' %>"<%- lang === l.code ? ' aria-current="true"' : '' %>><span class="langpick-code"><%= l.code.split('-').pop().toUpperCase() %></span><span class="langpick-name"><%= l.name %></span></button><% }) %>
+          </form>
+        </details>
+        <a class="btn btn-ghost btn-sm" href="/login"><%= t('auth.login') %></a>
+        <a class="btn btn-accent btn-sm hide-s" href="/register"><%= t('auth.register') %></a>
+      <% } %>
+    </div>
+  </div>
+</header>
+
+<% if (flash) { %>
+  <div class="toast toast-<%= flash.type %>" role="status" data-toast><%= flash.text %></div>
+<% } %>
+<div class="toasts" data-toasts aria-live="polite"></div>
+
+<main id="main" class="page">

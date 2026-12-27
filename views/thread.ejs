@@ -1,0 +1,155 @@
+<%- include('partials/head') %>
+
+<nav class="crumbs" aria-label="<%= t('site.breadcrumb') %>">
+  <a href="/"><%= t('nav.forums') %></a><span>/</span>
+  <a href="/f/<%= board.slug %>"><%= loc(board, 'name') %></a>
+</nav>
+
+<header class="thead">
+  <div class="thead-main">
+    <h1><%= thread.title %></h1>
+    <div class="thead-meta">
+      <%- labelChip(thread.label) %>
+      <% if (thread.solved_post_id) { %><a class="label label-solved" href="/p/<%= thread.solved_post_id %>"><%- icon('check') %><%= t('thread.solved') %></a><% } %>
+      <% if (thread.pinned) { %><span class="label"><%- icon('pin') %><%= t('thread.pinned') %></span><% } %>
+      <% if (thread.locked) { %><span class="label"><%- icon('lock') %><%= t('thread.locked') %></span><% } %>
+      <span class="muted"><%= t('thread.replies_n', { count: thread.reply_count, n: num(thread.reply_count) }) %> · <%= t('thread.views_n', { count: thread.view_count, n: num(thread.view_count) }) %></span>
+    </div>
+  </div>
+  <div class="thead-actions">
+    <% if (user) { %>
+      <form method="post" action="/t/<%= thread.id %>/subscribe">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn btn-ghost btn-sm<%= subscribed ? ' is-on' : '' %>"><%- icon('bell') %><%= subscribed ? t('thread.following') : t('thread.follow') %></button>
+      </form>
+    <% } %>
+    <% if (isMod) { %>
+      <details class="menu">
+        <summary class="btn btn-ghost btn-sm"><%- icon('shield') %><%= t('thread.moderate') %></summary>
+        <div class="menu-pop">
+          <form method="post" action="/t/<%= thread.id %>/pin"><input type="hidden" name="_csrf" value="<%= csrf %>"><button><%- icon('pin') %><%= thread.pinned ? t('thread.unpin') : t('thread.pin') %></button></form>
+          <form method="post" action="/t/<%= thread.id %>/lock"><input type="hidden" name="_csrf" value="<%= csrf %>"><button><%- icon('lock') %><%= thread.locked ? t('thread.unlock') : t('thread.lock') %></button></form>
+          <form method="post" action="/t/<%= thread.id %>/move" class="menu-form">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <label for="move-to"><%= t('thread.move') %></label>
+            <select id="move-to" name="forum_id">
+              <% for (const f of forumsList) { %><option value="<%= f.id %>" <%= f.id === thread.forum_id ? 'selected' : '' %>><%= loc(f, 'name') %></option><% } %>
+            </select>
+            <button class="btn btn-sm"><%- icon('move') %><%= t('thread.move_go') %></button>
+          </form>
+        </div>
+      </details>
+    <% } %>
+  </div>
+</header>
+
+<%- include('partials/pager', { page, pageCount }) %>
+
+<div class="posts" data-thread="<%= thread.id %>">
+  <% for (const post of posts) { %>
+    <% const solution = thread.solved_post_id === post.id; %>
+    <% const mine = user && user.id === post.user_id; %>
+    <article class="post<%= solution ? ' is-solution' : '' %><%= post.is_first ? ' is-first' : '' %>" id="p<%= post.id %>" data-author="<%= post.username %>">
+      <aside class="post-author">
+        <a href="/u/<%= post.username %>" tabindex="-1" aria-hidden="true"><%- avatar(post.username, post.avatar, 'lg') %></a>
+        <div class="post-who">
+          <%- userLink(post.username, post.role) %>
+          <%- roleBadge(post.role, post.badges) %>
+          <% if (post.user_title) { %><span class="post-title"><%= post.user_title %></span><% } %>
+        </div>
+        <dl class="post-facts">
+          <div><dt><%= t('user.posts') %></dt><dd><%= num(post.post_count) %></dd></div>
+          <div><dt><%= t('user.reputation') %></dt><dd><%= num(post.reputation) %></dd></div>
+          <div><dt><%= t('user.joined') %></dt><dd><%= shortDate(post.joined_at) %></dd></div>
+        </dl>
+      </aside>
+      <div class="post-body">
+        <header class="post-head">
+          <a class="post-date" href="/p/<%= post.id %>"><%- when(post.created_at) %></a>
+          <% if (post.edited_at) { %><span class="muted" title="<%= fullDate(post.edited_at) %>"><%= t('post.edited') %></span><% } %>
+          <% if (solution) { %><span class="label label-solved"><%- icon('check') %><%= t('post.solution') %></span><% } %>
+          <% if (post.user_id === thread.user_id && !post.is_first) { %><span class="label"><%= t('post.author') %></span><% } %>
+        </header>
+        <div class="md" data-raw="<%= post.body %>"><%- post.body_html %></div>
+        <% if (user || (reactions.get(post.id) || []).length > 0) { %>
+        <footer class="post-foot">
+          <div class="reacts" data-reacts="<%= post.id %>">
+            <% for (const r of reactions.get(post.id) || []) { %>
+              <button type="button" class="react<%= r.mine ? ' on' : '' %>" data-emoji="<%= r.emoji %>" <%= user ? '' : 'disabled' %>><span><%= r.emoji %></span><b><%= r.count %></b></button>
+            <% } %>
+            <% if (user) { %>
+              <details class="menu react-add">
+                <summary class="react" aria-label="<%= t('post.react') %>" title="<%= t('post.react') %>"><%- icon('smile') %></summary>
+                <div class="menu-pop menu-emoji">
+                  <% for (const e of REACTIONS) { %><button type="button" data-emoji="<%= e %>"><%= e %></button><% } %>
+                </div>
+              </details>
+            <% } %>
+          </div>
+          <div class="post-actions">
+            <% if (canReply) { %>
+              <button type="button" class="act" data-quote title="<%= t('post.quote') %>" aria-label="<%= t('post.quote') %>"><%- icon('quote') %><span><%= t('post.quote') %></span></button>
+            <% } %>
+            <% if (user && !post.is_first && (user.id === thread.user_id || isMod)) { %>
+              <form method="post" action="/t/<%= thread.id %>/solve">
+                <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="post_id" value="<%= post.id %>">
+                <button class="act<%= solution ? ' on' : '' %>" title="<%= solution ? t('post.unsolve') : t('post.solve') %>"><%- icon('check') %><span><%= solution ? t('post.unsolve') : t('post.solve') %></span></button>
+              </form>
+            <% } %>
+            <% if (user && ((mine && (isMod || !thread.locked)) || (isMod && rankOf(post.role) <= rankOf(user.role)))) { %>
+              <a class="act" href="/p/<%= post.id %>/edit" title="<%= t('post.edit') %>" aria-label="<%= t('post.edit') %>"><%- icon('edit') %><span><%= t('post.edit') %></span></a>
+              <form method="post" action="/p/<%= post.id %>/delete" data-confirm="<%= post.is_first ? t('thread.delete_confirm') : t('post.delete_confirm') %>">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="act act-danger" title="<%= t('post.delete') %>" aria-label="<%= t('post.delete') %>"><%- icon('trash') %><span><%= t('post.delete') %></span></button>
+              </form>
+            <% } %>
+            <% if (user && !mine) { %>
+              <details class="menu">
+                <summary class="act" title="<%= t('post.report') %>" aria-label="<%= t('post.report') %>"><%- icon('flag') %><span><%= t('post.report') %></span></summary>
+                <form class="menu-pop menu-form" method="post" action="/p/<%= post.id %>/report">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <label for="rep-<%= post.id %>"><%= t('report.reason') %></label>
+                  <textarea id="rep-<%= post.id %>" name="reason" rows="3" maxlength="500" required></textarea>
+                  <button class="btn btn-sm"><%= t('report.send') %></button>
+                </form>
+              </details>
+            <% } %>
+          </div>
+        </footer>
+        <% } %>
+      </div>
+    </article>
+  <% } %>
+</div>
+
+<div class="newposts" data-newposts hidden>
+  <a class="btn" href="<%= threadUrl(thread) %>?page=last"><%- icon('arrow') %><%= t('thread.new_replies') %></a>
+</div>
+
+<%- include('partials/pager', { page, pageCount }) %>
+
+<section class="reply" id="reply">
+  <% if (canReply) { %>
+    <h2 class="sr"><%= t('thread.reply') %></h2>
+    <form method="post" action="/t/<%= thread.id %>/reply" class="reply-form" data-draft="thread-<%= thread.id %>">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <%- avatar(user.username, user.avatar, 'lg') %>
+      <div class="reply-main">
+        <%- include('partials/editor', { value: values.body || '', rows: 6, placeholder: t('thread.reply_placeholder'), error: errors.body }) %>
+        <div class="form-actions">
+          <button class="btn"><%- icon('reply') %><%= t('thread.reply') %></button>
+        </div>
+      </div>
+    </form>
+  <% } else if (!user) { %>
+    <div class="callout">
+      <p><%= t('thread.login_to_reply') %></p>
+      <a class="btn" href="/login?next=<%= encodeURIComponent(threadUrl(thread) + '?page=last#reply') %>"><%= t('auth.login') %></a>
+      <a class="btn btn-ghost" href="/register"><%= t('auth.register') %></a>
+    </div>
+  <% } else { %>
+    <div class="callout"><%- icon('lock') %><p><%= muted ? t('error.muted') : t('thread.locked_notice') %></p></div>
+  <% } %>
+</section>
+
+<%- include('partials/foot') %>

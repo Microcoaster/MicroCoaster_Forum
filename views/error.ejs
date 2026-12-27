@@ -1,0 +1,21 @@
+<%- include('partials/head') %>
+
+<div class="lost">
+  <p class="kicker"><span class="kicker-dot"></span><%= t('error.lost_kicker') %></p>
+  <% const digits = String(status); %>
+  <p class="lost-code" aria-label="<%= status %>"><% if (digits[1] === '0') { %><span aria-hidden="true"><%= digits[0] %></span><img src="/img/emblem-512.webp?v=3" alt="" width="512" height="512"><span aria-hidden="true"><%= digits[2] %></span><% } else { %><span aria-hidden="true"><%= digits %></span><% } %></p>
+  <h1><%= message %></h1>
+  <p class="lost-hint"><%= t(status === 404 ? 'error.not_found_hint' : status === 403 ? 'error.forbidden_hint' : 'error.generic_hint') %></p>
+  <form class="lost-search" action="/search" method="get" role="search">
+    <%- icon('search') %>
+    <input type="search" name="q" placeholder="<%= t('error.search') %>" aria-label="<%= t('error.search') %>">
+  </form>
+  <nav class="lost-links" aria-label="<%= t('nav.main') %>">
+    <a class="btn btn-accent btn-go" href="/"><%= t('error.back_home') %><%- icon('go') %></a>
+    <a href="/recent"><%= t('nav.recent') %></a>
+    <a href="/members"><%= t('nav.members') %></a>
+    <a href="/tickets"><%= t('nav.tickets') %></a>
+  </nav>
+</div>
+
+<%- include('partials/foot') %>
