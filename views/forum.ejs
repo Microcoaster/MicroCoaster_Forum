@@ -15,7 +15,7 @@
   </div>
   <% if (canPost) { %>
     <a class="btn btn-accent" href="/f/<%= board.slug %>/new"><%- icon('plus') %><%= t('thread.new') %></a>
-  <% } else if (!user) { %>
+  <% } else if (!user && !board.staff_only) { %>
     <a class="btn btn-accent" href="/login?next=<%= encodeURIComponent('/f/' + board.slug + '/new') %>"><%- icon('plus') %><%= t('thread.new') %></a>
   <% } %>
 </header>
