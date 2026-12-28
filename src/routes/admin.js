@@ -59,6 +59,9 @@ module.exports = (db) => {
 
   /* ---------- Signalements ---------- */
 
+  const canHandle = (user, author) =>
+    auth.isAdmin(user) || (author.id !== user.id && auth.rank(author) < auth.rank(user));
+
   router.get('/admin/reports', (req, res) => {
     const reports = db.all(
       `SELECT r.*, p.body, p.thread_id, p.user_id AS author_id, a.username AS author, a.role AS author_role,
@@ -68,20 +71,26 @@ module.exports = (db) => {
        JOIN users u ON u.id = r.reporter_id JOIN threads t ON t.id = p.thread_id
        WHERE r.status = 'open' AND p.deleted_at IS NULL AND t.deleted_at IS NULL ORDER BY r.id DESC LIMIT 100`
     );
+    // Un signalement qui vise soi-même, ou un rang égal ou supérieur, revient à un administrateur.
+    const mine = reports.filter((r) => canHandle(req.user, { id: r.author_id, role: r.author_role }));
     res.render('admin/reports', {
       title: req.t('admin.reports'),
       tab: 'reports',
-      reports: reports.map((r) => ({ ...r, excerpt: markdown.excerpt(r.body, 300) })),
+      reports: mine.map((r) => ({ ...r, excerpt: markdown.excerpt(r.body, 300) })),
     });
   });
 
-  router.post('/admin/reports/:id', (req, res) => {
+  router.post('/admin/reports/:id', (req, res, next) => {
     const status = req.body.action === 'dismiss' ? 'dismissed' : 'handled';
     const id = parseInt(req.params.id, 10) || 0;
     const report = db.get(
-      `SELECT r.post_id, p.user_id AS author_id FROM reports r JOIN posts p ON p.id = r.post_id WHERE r.id = ?`,
+      `SELECT r.post_id, p.user_id AS author_id, a.role AS author_role
+       FROM reports r JOIN posts p ON p.id = r.post_id JOIN users a ON a.id = p.user_id WHERE r.id = ?`,
       id
     );
+    if (report && !canHandle(req.user, { id: report.author_id, role: report.author_role })) {
+      return next(httpError(403, 'error.forbidden'));
+    }
     const done = db.run(
       `UPDATE reports SET status = ?, handled_by = ? WHERE id = ? AND status = 'open'`,
       status,
@@ -128,6 +137,9 @@ module.exports = (db) => {
     // Personne ne retire son propre rôle : il resterait un forum sans administrateur.
     if (target.id === req.user.id) return next(httpError(400, 'admin.own_role'));
     db.run('UPDATE users SET role = ? WHERE id = ?', req.body.role, target.id);
+    // Quelqu'un qui quitte l'équipe rend ses demandes de support : elles
+    // reviennent dans la file commune, et les réponses préviennent à nouveau l'équipe.
+    if (!auth.isStaff({ role: req.body.role })) db.run('UPDATE tickets SET assigned_to = NULL WHERE assigned_to = ?', target.id);
     log(req, target.id, 'role', `${target.role} → ${req.body.role}`);
     res.redirect(req.body.back === 'profile' ? `/u/${target.username}` : '/admin/users?q=' + encodeURIComponent(target.username));
   });
@@ -195,7 +207,7 @@ module.exports = (db) => {
     if (auth.rank(target) >= auth.rank(req.user)) return next(httpError(403, 'error.forbidden'));
     const kind = req.body.kind;
     const reason = clean(req.body.reason, 300);
-    const seconds = DURATIONS[req.body.duration];
+    const seconds = Object.hasOwn(DURATIONS, req.body.duration) ? DURATIONS[req.body.duration] : 0;
     if (kind === 'mute' || kind === 'ban') {
       if (!seconds) return next(httpError(400, 'error.bad_request'));
       db.run(
@@ -382,7 +394,8 @@ module.exports = (db) => {
     if (!row) return next();
     if (!row.revoked_at) {
       db.run('UPDATE warranty_codes SET revoked_at = ? WHERE id = ?', now(), row.id);
-      log(req, row.used_by, 'code_revoke', row.order_ref || `…${row.hint}`);
+      // La référence de commande reste sur la page des codes, réservée aux administrateurs.
+      log(req, row.used_by, 'code_revoke', `…${row.hint}`);
       // Le Premium venait de ce code : sans autre code actif, le membre redevient simple membre.
       if (row.used_by && !warranty.forUser(db, row.used_by)) {
         db.run("UPDATE users SET role = 'member' WHERE id = ? AND role = 'premium'", row.used_by);

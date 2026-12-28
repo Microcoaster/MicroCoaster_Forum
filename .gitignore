@@ -29,3 +29,10 @@ Thumbs.db
 
 # Base de données et envois des membres
 data/
+*.db
+*.db-shm
+*.db-wal
+
+# Réglages locaux et de production
+.env.*
+!.env.example

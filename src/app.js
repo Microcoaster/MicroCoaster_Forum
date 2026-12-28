@@ -66,6 +66,8 @@ function createApp(db, options = {}) {
 
   app.disable('x-powered-by');
   app.set('trust proxy', config.trustProxy);
+  // Paramètres d'adresse simples : pas d'objets imbriqués (?q[x]=1) à traiter.
+  app.set('query parser', 'simple');
   app.set('view engine', 'ejs');
   app.set('views', path.join(config.root, 'views'));
   if (config.production) app.set('view cache', true);
@@ -95,6 +97,8 @@ function createApp(db, options = {}) {
       setHeaders(res, file) {
         const versioned = res.req.query.v || file.endsWith('.woff2');
         res.set('Cache-Control', versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+        // Express 4 ne connaît pas ce format et le servirait comme un fichier à télécharger.
+        if (file.endsWith('.avif')) res.type('image/avif');
       },
     })
   );
@@ -112,7 +116,40 @@ function createApp(db, options = {}) {
 
   app.use(express.urlencoded({ extended: false, limit: '200kb' }));
   app.use(express.json({ limit: '200kb' }));
+  // Tout ce qui arrive est ramené à du texte propre : un objet à la place d'un
+  // champ devient vide, et les caractères de contrôle (octet nul compris) sont
+  // retirés. Ils cassaient la recherche et le flux Atom.
+  // Sont retirés aussi les caractères invisibles ou qui inversent le sens du
+  // texte (un titre fait d'espaces de largeur nulle passait pour un vrai titre).
+  const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B\u2060\uFEFF\u202A-\u202E\u2066-\u2069\uFFFE\uFFFF]/g;
+  const tidy = (value) => {
+    if (typeof value === 'string') return value.replace(CONTROL, '');
+    if (typeof value === 'number' || typeof value === 'boolean') return value;
+    return '';
+  };
+  const tidyAll = (source) => {
+    const out = {};
+    if (!source || typeof source !== 'object' || Array.isArray(source)) return out;
+    for (const key of Object.keys(source)) {
+      if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
+      const value = source[key];
+      out[key] = Array.isArray(value) ? value.map(tidy) : tidy(value);
+    }
+    return out;
+  };
+  app.use((req, res, next) => {
+    req.body = tidyAll(req.body);
+    const query = tidyAll(req.query);
+    Object.defineProperty(req, 'query', { value: query, writable: true, configurable: true, enumerable: true });
+    next();
+  });
   app.use(auth.sessionMiddleware(db));
+  // Une page vue par un membre connecté contient ses données : ni le navigateur
+  // ni un cache intermédiaire ne la gardent.
+  app.use((req, res, next) => {
+    if (req.user) res.set('Cache-Control', 'private, no-store');
+    next();
+  });
 
   // Tout ce dont les vues ont besoin, préparé une fois par requête.
   app.use((req, res, next) => {

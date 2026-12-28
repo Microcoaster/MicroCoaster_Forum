@@ -631,6 +631,9 @@
     "merged": "De accounts zijn samengevoegd.",
     "merge_bad": "Koppelen lukt niet: er is een niet-geclaimd geïmporteerd account en een bestaand geregistreerd account nodig.",
     "imported": "Geïmporteerd van Discord",
-    "claim_ask_team": "Deze gebruikersnaam is van een Discord-lid. Ben jij dat, registreer dan onder een andere naam en vraag het team om je Discord-berichten te koppelen."
+    "claim_ask_team": "Deze gebruikersnaam is van een Discord-lid. Ben jij dat, registreer dan onder een andere naam en vraag het team om je Discord-berichten te koppelen.",
+    "link_title": "Discord",
+    "link_button": "Mijn Discord-account koppelen",
+    "link_help": "Koppel je Discord-account om er de volgende keer mee in te loggen."
   }
 }

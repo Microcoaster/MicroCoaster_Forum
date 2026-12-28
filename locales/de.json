@@ -631,6 +631,9 @@
     "merged": "Die Konten wurden zusammengeführt.",
     "merge_bad": "Zusammenführen nicht möglich: Es braucht ein nicht übernommenes importiertes Konto und ein bestehendes registriertes Konto.",
     "imported": "Von Discord importiert",
-    "claim_ask_team": "Dieser Benutzername gehört einem Discord-Mitglied. Wenn du das bist, registriere dich unter einem anderen Namen und bitte das Team, deine Discord-Beiträge zuzuordnen."
+    "claim_ask_team": "Dieser Benutzername gehört einem Discord-Mitglied. Wenn du das bist, registriere dich unter einem anderen Namen und bitte das Team, deine Discord-Beiträge zuzuordnen.",
+    "link_title": "Discord",
+    "link_button": "Mein Discord-Konto verknüpfen",
+    "link_help": "Verknüpfe dein Discord-Konto, um dich beim nächsten Mal damit anzumelden."
   }
 }

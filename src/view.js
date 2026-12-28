@@ -246,7 +246,9 @@ function withQuery(req, changes) {
     else query.set(key, String(value));
   }
   const text = query.toString();
-  return req.path + (text ? `?${text}` : '');
+  // `basePath` : l'adresse de la page affichée quand elle diffère de celle de la
+  // requête (un sujet réaffiché après une réponse refusée, envoyée à /reply).
+  return (req.basePath || req.path) + (text ? `?${text}` : '');
 }
 
 module.exports = { icon, avatar, photo, thumb, forumPhoto, credit, medalIcon,

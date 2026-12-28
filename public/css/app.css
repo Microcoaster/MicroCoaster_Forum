@@ -179,8 +179,9 @@ button {
   outline-offset: 2px;
 }
 ::selection {
-  background: var(--mint-bright);
-  color: #131416;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-shadow: none;
 }
 [hidden] {
   display: none !important;

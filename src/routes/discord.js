@@ -8,6 +8,7 @@ const { now } = require('../db');
 
 const API = 'https://discord.com/api';
 const STATE_COOKIE = 'mc_dstate';
+const RESERVED = new Set(['admin', 'administrator', 'moderator', 'support', 'staff', 'microcoaster', 'system']);
 
 /** Pseudo du forum tiré d'un pseudo Discord, rendu unique au besoin. */
 function freeUsername(db, wanted) {
@@ -17,7 +18,9 @@ function freeUsername(db, wanted) {
     .slice(0, 20);
   if (base.length < 3) base = `rider_${base}`.slice(0, 20);
   let name = base;
-  for (let i = 2; db.get('SELECT 1 AS x FROM users WHERE username = ?', name); i++) {
+  // Un pseudo réservé à l'équipe est traité comme déjà pris.
+  const taken = (value) => RESERVED.has(value.toLowerCase()) || db.get('SELECT 1 AS x FROM users WHERE username = ?', value);
+  for (let i = 2; taken(name); i++) {
     name = `${base.slice(0, 20 - String(i).length - 1)}_${i}`;
   }
   return name;
@@ -64,7 +67,9 @@ module.exports = (db, { fetchImpl = fetch, settings = config.discordAuth } = {})
       const expected = String(req.cookies[STATE_COOKIE] || '');
       const given = String(req.query.state || '');
       res.clearCookie(STATE_COOKIE, { path: '/auth/discord' });
-      const same = expected.length > 0 && expected.length === given.length && crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(given));
+      const a = Buffer.from(expected);
+      const b = Buffer.from(given);
+      const same = a.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b);
       if (!same || typeof req.query.code !== 'string') return fail('discord.failed');
 
       const tokenRes = await fetchImpl(`${API}/oauth2/token`, {

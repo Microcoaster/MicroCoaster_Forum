@@ -53,7 +53,7 @@ module.exports = (db, uploadDir) => {
   });
 
   // Photo de profil : le navigateur l'a déjà recadrée en carré de 256 px.
-  router.post('/api/avatar', auth.requireUser, auth.rateLimit('avatar', 10, 3600), raw, (req, res, next) => {
+  router.post('/api/avatar', auth.requireVoice, auth.rateLimit('avatar', 10, 3600), raw, (req, res, next) => {
     try {
       if (Buffer.isBuffer(req.body) && req.body.length > 512 * 1024) throw auth.httpError(413, 'error.too_large');
       const name = store(req);

@@ -76,6 +76,18 @@
     <div class="form-actions"><button class="btn"><%= t('settings.change_password') %></button></div>
   </form>
 
+  <% if (locals.discordLogin) { %>
+  <section class="card">
+    <h2 class="card-title"><%= t('discord.link_title') %></h2>
+    <% if (user.discord_id) { %>
+      <p class="muted"><%= t('discord.linked') %></p>
+    <% } else { %>
+      <p class="muted"><%= t('discord.link_help') %></p>
+      <div class="form-actions"><a class="btn btn-discord" href="/auth/discord"><%- icon('discord') %><%= t('discord.link_button') %></a></div>
+    <% } %>
+  </section>
+  <% } %>
+
   <section class="card">
     <h2 class="card-title"><%= t('settings.account') %></h2>
     <dl class="kv">

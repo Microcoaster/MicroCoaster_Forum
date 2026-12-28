@@ -631,6 +631,9 @@
     "merged": "As contas foram unidas.",
     "merge_bad": "Não é possível associar: é preciso uma conta importada por recuperar e uma conta registada existente.",
     "imported": "Importado do Discord",
-    "claim_ask_team": "Este nome de utilizador pertence a um membro do Discord. Se for você, registe-se com outro nome e peça à equipa para associar as suas mensagens do Discord."
+    "claim_ask_team": "Este nome de utilizador pertence a um membro do Discord. Se for você, registe-se com outro nome e peça à equipa para associar as suas mensagens do Discord.",
+    "link_title": "Discord",
+    "link_button": "Ligar a minha conta Discord",
+    "link_help": "Ligue a sua conta Discord para iniciar sessão com ela da próxima vez."
   }
 }

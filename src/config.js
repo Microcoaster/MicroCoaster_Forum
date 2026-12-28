@@ -43,3 +43,17 @@ module.exports = {
     youtube: 'https://www.youtube.com/@microcoaster/videos',
   },
 };
+
+// Une adresse publique mal écrite ferait échouer tous les formulaires sans
+// rien annoncer : autant refuser de démarrer avec un message clair.
+if (module.exports.publicUrl) {
+  let ok = false;
+  try {
+    ok = /^https?:$/.test(new URL(module.exports.publicUrl).protocol);
+  } catch {
+    ok = false;
+  }
+  if (!ok) {
+    throw new Error(`PUBLIC_URL doit commencer par http:// ou https:// (reçu : ${module.exports.publicUrl})`);
+  }
+}

@@ -631,6 +631,9 @@
     "merged": "Les comptes sont réunis.",
     "merge_bad": "Rattachement impossible : il faut un compte importé non récupéré et un compte inscrit existant.",
     "imported": "Importé du Discord",
-    "claim_ask_team": "Ce pseudo appartient à un membre du Discord. Si c’est vous, inscrivez-vous sous un autre nom et demandez à l’équipe de rattacher vos messages Discord."
+    "claim_ask_team": "Ce pseudo appartient à un membre du Discord. Si c’est vous, inscrivez-vous sous un autre nom et demandez à l’équipe de rattacher vos messages Discord.",
+    "link_title": "Discord",
+    "link_button": "Relier mon compte Discord",
+    "link_help": "Reliez votre compte Discord pour vous connecter avec lui la prochaine fois."
   }
 }

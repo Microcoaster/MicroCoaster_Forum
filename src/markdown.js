@@ -13,6 +13,12 @@ const config = require('./config');
  * qu'un message serve à pister les lecteurs.
  */
 const md = new MarkdownIt({ html: false, linkify: true, breaks: true, typographer: false });
+// Liste d'autorisation : adresses web, courriel et liens internes. Tout autre
+// protocole (steam:, ms-…:, etc.) ouvrirait un logiciel chez le lecteur.
+md.validateLink = (url) => {
+  const value = String(url).trim();
+  return /^(https?:|mailto:)/i.test(value) || !/^[a-z][a-z0-9+.-]*:/i.test(value);
+};
 md.disable(['html_block', 'html_inline']);
 
 const UPLOAD_SRC = /^\/uploads\/[a-zA-Z0-9_-]+\.(png|jpe?g|webp|gif)$/;

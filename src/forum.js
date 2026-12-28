@@ -357,8 +357,7 @@ function listThreads(db, user, { where = '1', params = [], order = 't.last_post_
 function countThreads(db, user, { where = '1' } = {}) {
   return db.get(
     `SELECT COUNT(*) AS n ${THREAD_JOINS} WHERE t.deleted_at IS NULL AND ${where}`,
-    user ? user.id : 0,
-    user ? user.read_all_at : 0
+    ...(where.includes('?2') ? [user ? user.id : 0, user ? user.read_all_at : 0] : [user ? user.id : 0])
   ).n;
 }
 

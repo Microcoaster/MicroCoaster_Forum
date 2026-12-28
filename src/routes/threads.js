@@ -78,6 +78,7 @@ module.exports = (db) => {
   /** Affiche la page d'un sujet ; `values` et `errors` gardent une réponse refusée dans son formulaire. */
   function showThread(req, res, thread, { status = 200, values = {}, errors = {}, last = false } = {}) {
     const canonical = forum.threadUrl(thread);
+    if (req.method !== 'GET') req.basePath = canonical;
     const board = db.get(
       `SELECT f.*, c.name_fr AS cat_fr, c.name_en AS cat_en FROM forums f
        JOIN categories c ON c.id = f.category_id WHERE f.id = ?`,
@@ -239,7 +240,8 @@ module.exports = (db) => {
 
   router.post('/p/:id/react', auth.requireUser, auth.rateLimit('react', 60, 60), (req, res, next) => {
     const post = getPost(req.params.id);
-    if (!post) return next();
+    // Un message d'un sujet supprimé ne reçoit plus de réaction.
+    if (!post || !getThread(post.thread_id)) return next();
     const emoji = String(req.body.emoji || '');
     if (!forum.REACTIONS.includes(emoji)) return next(httpError(400, 'error.bad_request'));
     res.json({ reactions: forum.toggleReaction(db, post, req.user, emoji) });

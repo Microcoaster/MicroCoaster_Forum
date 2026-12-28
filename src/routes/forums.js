@@ -92,6 +92,8 @@ module.exports = (db) => {
     const page = Math.min(pageNumber(req.query.page), pageCount);
     res.render('forum', {
       title: res.locals.loc(board, 'name'),
+      // Chaque forum a son propre extrait dans les moteurs de recherche.
+      description: `${res.locals.loc(board, 'name')} · ${res.locals.loc(board, 'desc')}`.slice(0, 200),
       board,
       threads: forum.listThreads(db, req.user, {
         where,
@@ -107,6 +109,9 @@ module.exports = (db) => {
       canPost: !!req.user && (!board.staff_only || auth.isStaff(req.user)),
     });
   });
+
+  // Ancienne adresse courante sur d'autres forums : elle mène à l'activité récente.
+  router.get('/latest', (req, res) => res.redirect(301, '/recent'));
 
   router.get('/recent', (req, res) => {
     let page = pageNumber(req.query.page);
@@ -187,7 +192,10 @@ module.exports = (db) => {
   /* ---------- Moteurs de recherche et flux ---------- */
 
   const xml = (value) =>
-    String(value == null ? '' : value).replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    String(value == null ? '' : value)
+      // Interdits en XML : un seul de ces caractères rendrait tout le flux illisible.
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '')
+      .replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const origin = (req) => config.publicUrl || `${req.protocol}://${req.get('host')}`;
 
   router.get('/robots.txt', (req, res) => {

@@ -75,7 +75,7 @@
               <summary><%- icon('globe') %><span><%= t('nav.language') %></span><b><%= (langs.find((l) => l.code === lang) || {}).name || lang.toUpperCase() %></b></summary>
               <form method="post" action="/lang">
                 <input type="hidden" name="_csrf" value="<%= csrf %>">
-                <input type="hidden" name="next" value="<%= req.originalUrl %>">
+                <input type="hidden" name="next" value="<%= req.basePath || req.originalUrl %>">
                 <% langs.forEach((l) => { %><button name="lang" value="<%= l.code %>" lang="<%= l.code %>" class="<%= lang === l.code ? 'on' : '' %>"<%- lang === l.code ? ' aria-current="true"' : '' %>><span class="langpick-code"><%= l.code.split('-').pop().toUpperCase() %></span><span class="langpick-name"><%= l.name %></span></button><% }) %>
               </form>
             </details>
@@ -89,7 +89,7 @@
         <details class="menu langpick" data-menu>
           <summary class="langpick-btn" aria-label="<%= t('nav.language') %>" title="<%= t('nav.language') %>"><%- icon('globe') %><span><%= lang.toUpperCase() %></span></summary>
           <form method="post" action="/lang" class="menu-pop langpick-pop">
-            <input type="hidden" name="next" value="<%= req.originalUrl %>">
+            <input type="hidden" name="next" value="<%= req.basePath || req.originalUrl %>">
             <p class="langpick-title"><%= t('nav.language') %></p>
             <% langs.forEach((l) => { %><button name="lang" value="<%= l.code %>" lang="<%= l.code %>" class="<%= lang === l.code ? 'on' : '' %>"<%- lang === l.code ? ' aria-current="true"' : '' %>><span class="langpick-code"><%= l.code.split('-').pop().toUpperCase() %></span><span class="langpick-name"><%= l.name %></span></button><% }) %>
           </form>

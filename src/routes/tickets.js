@@ -215,14 +215,14 @@ module.exports = (db) => {
   });
 
   // Le demandeur peut clore ou rouvrir sa propre demande.
-  router.post('/tickets/:id/close', (req, res, next) => {
+  router.post('/tickets/:id/close', auth.rateLimit('ticket-state', 10, 600), (req, res, next) => {
     const ticket = load(req);
     if (!ticket) return next();
     db.tx(() => setStatus(ticket, 'closed', req.user.id));
     res.redirect(`/tickets/${ticket.id}`);
   });
 
-  router.post('/tickets/:id/reopen', (req, res, next) => {
+  router.post('/tickets/:id/reopen', auth.rateLimit('ticket-state', 10, 600), (req, res, next) => {
     const ticket = load(req);
     if (!ticket) return next();
     db.tx(() => setStatus(ticket, 'open', req.user.id));

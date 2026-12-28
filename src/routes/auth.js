@@ -7,7 +7,9 @@ const i18n = require('../i18n');
 const { now } = require('../db');
 
 const USERNAME = /^[A-Za-z0-9_-]{3,20}$/;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Sans ambiguïté : chaque caractère n'a qu'une façon d'être lu, donc pas de
+// retour en arrière coûteux sur une saisie piégée. La longueur est contrôlée avant.
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 const RESERVED = new Set(['admin', 'administrator', 'moderator', 'support', 'staff', 'microcoaster', 'system']);
 // Hachage factice : vérifier un mot de passe prend le même temps que le compte existe ou non.
 const DUMMY = auth.hashPassword('microcoaster-dummy-password');
@@ -23,7 +25,12 @@ module.exports = (db) => {
     res.render('login', { title: req.t('auth.login'), next: safeNext(req.query.next), values: {}, error: null, notice: req.query.next ? req.t('error.login_required') : null });
   });
 
-  router.post('/login', auth.rateLimit('login', 10, 600, { manual: true, by: (req) => String((req.body && req.body.login) || '').trim() }), async (req, res, next) => {
+  router.post(
+    '/login',
+    // Par adresse, tous comptes confondus : freine les essais répartis sur de nombreux pseudos.
+    auth.rateLimit('login-ip', 40, 600, { manual: true, ipOnly: true, sticky: true }),
+    auth.rateLimit('login', 10, 600, { manual: true, by: (req) => String((req.body && req.body.login) || '').trim() }),
+    async (req, res, next) => {
     try {
       const login = String(req.body.login || '').trim();
       const password = String(req.body.password || '');
@@ -48,19 +55,24 @@ module.exports = (db) => {
         }, 403);
       }
       req.rateClear();
+      // Se reconnecter ferme la session que ce navigateur avait déjà.
+      if (req.sessionId) db.run('DELETE FROM sessions WHERE id = ?', req.sessionId);
       auth.createSession(db, res, row.id);
       res.redirect(safeNext(req.body.next));
     } catch (err) {
       next(err);
     }
-  });
+    }
+  );
 
   router.get('/register', (req, res) => {
     if (req.user) return res.redirect('/');
     res.render('register', { title: req.t('auth.register'), values: {}, errors: {} });
   });
 
-  router.post('/register', auth.rateLimit('register', 5, 3600, { manual: true }), async (req, res, next) => {
+  // Les essais refusés comptent aussi, dans une limite plus large : elle borne
+  // les envois répétés et le test d'adresses déjà inscrites.
+  router.post('/register', auth.rateLimit('register-try', 30, 3600, { ipOnly: true }), auth.rateLimit('register', 5, 3600, { manual: true }), async (req, res, next) => {
     try {
       const username = String(req.body.username || '').trim();
       const email = String(req.body.email || '').trim().toLowerCase();
@@ -77,7 +89,7 @@ module.exports = (db) => {
         errors.username = req.t(res.locals.discordLogin ? 'discord.claim_with_discord' : 'discord.claim_ask_team');
       }
       if (existing && !errors.username) errors.username = req.t('auth.username_taken');
-      if (!EMAIL.test(email) || email.length > 254) errors.email = req.t('auth.email_invalid');
+      if (email.length > 254 || !EMAIL.test(email)) errors.email = req.t('auth.email_invalid');
       else if (db.get('SELECT 1 AS x FROM users WHERE email = ? AND id IS NOT ?', email, null)) errors.email = req.t('auth.email_taken');
       if (password.length < 8 || password.length > 200) errors.password = req.t('auth.password_short');
       if (!req.body.rules) errors.rules = req.t('auth.rules_required');

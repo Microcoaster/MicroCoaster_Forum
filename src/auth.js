@@ -9,22 +9,48 @@ const SCRYPT = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 
 /* ---------- Mots de passe ---------- */
 
-function hashPassword(password) {
+// scrypt est coûteux : au-delà de quelques calculs en même temps, les autres
+// attendent leur tour, et une file trop longue est refusée plutôt que de
+// laisser une rafale de connexions ralentir tout le forum.
+const SCRYPT_SLOTS = 4;
+const SCRYPT_QUEUE = 40;
+let scryptBusy = 0;
+const scryptWaiting = [];
+const scryptSlot = () =>
+  new Promise((resolve, reject) => {
+    if (scryptBusy < SCRYPT_SLOTS) {
+      scryptBusy += 1;
+      return resolve();
+    }
+    if (scryptWaiting.length >= SCRYPT_QUEUE) return reject(httpError(429, 'error.rate_limit'));
+    scryptWaiting.push(resolve);
+  });
+const scryptDone = () => {
+  const next = scryptWaiting.shift();
+  if (next) next();
+  else scryptBusy -= 1;
+};
+
+async function hashPassword(password) {
+  await scryptSlot();
   return new Promise((resolve, reject) => {
     const salt = crypto.randomBytes(16);
     crypto.scrypt(password, salt, 64, SCRYPT, (err, key) => {
+      scryptDone();
       if (err) return reject(err);
       resolve(`scrypt$${salt.toString('base64')}$${key.toString('base64')}`);
     });
   });
 }
 
-function verifyPassword(password, stored) {
+async function verifyPassword(password, stored) {
+  const [scheme, salt, hash] = String(stored).split('$');
+  if (scheme !== 'scrypt' || !salt || !hash) return false;
+  await scryptSlot();
   return new Promise((resolve) => {
-    const [scheme, salt, hash] = String(stored).split('$');
-    if (scheme !== 'scrypt' || !salt || !hash) return resolve(false);
     const expected = Buffer.from(hash, 'base64');
     crypto.scrypt(password, Buffer.from(salt, 'base64'), expected.length, SCRYPT, (err, key) => {
+      scryptDone();
       resolve(!err && crypto.timingSafeEqual(key, expected));
     });
   });
@@ -213,26 +239,40 @@ setInterval(() => {
  * `req.rateHit()` pour ce qui doit l'être (un échec de connexion, un sujet
  * réellement créé) et `req.rateClear()` pour remettre le compteur à zéro.
  * `by` ajoute un élément à la clé, par exemple l'identifiant saisi.
+ * `ipOnly` compte par adresse même pour un membre connecté, et `sticky`
+ * ignore `rateClear` (une connexion réussie n'efface pas ce compteur-là).
+ *
+ * En mode `manual`, chaque requête en cours réserve une place : des envois
+ * simultanés ne peuvent pas tous passer avant que le premier soit compté.
+ * Plusieurs limites sur une même route s'enchaînent.
  */
-const rateLimit = (name, max, windowSeconds, { manual = false, by = null } = {}) => (req, res, next) => {
-  req.rateHit = req.rateClear = () => {};
-  if (process.env.NODE_ENV === 'test') return next();
+const rateLimit = (name, max, windowSeconds, { manual = false, by = null, ipOnly = false, sticky = false } = {}) => (req, res, next) => {
+  const prevHit = typeof req.rateHit === 'function' ? req.rateHit : () => {};
+  const prevClear = typeof req.rateClear === 'function' ? req.rateClear : () => {};
+  req.rateHit = prevHit;
+  req.rateClear = prevClear;
+  if (process.env.NODE_ENV === 'test' && !process.env.RATE_LIMIT_IN_TEST) return next();
   const extra = by ? `:${String(by(req) || '').toLowerCase().slice(0, 80)}` : '';
-  const key = `${name}:${req.user ? 'u' + req.user.id : req.ip}${extra}`;
+  const key = `${name}:${req.user && !ipOnly ? 'u' + req.user.id : req.ip}${extra}`;
   const t = Date.now();
   let bucket = buckets.get(key);
   if (!bucket || bucket.reset < t) {
-    bucket = { count: 0, reset: t + windowSeconds * 1000 };
+    bucket = { count: 0, pending: 0, reset: t + windowSeconds * 1000 };
     buckets.set(key, bucket);
   }
-  if (manual ? bucket.count >= max : ++bucket.count > max) {
+  if (manual ? bucket.count + bucket.pending >= max : ++bucket.count > max) {
     const wait = Math.ceil((bucket.reset - t) / 1000);
     res.set('Retry-After', String(wait));
     res.locals.retryMinutes = Math.max(1, Math.ceil(wait / 60));
     return next(httpError(429, 'error.rate_limit'));
   }
-  req.rateHit = () => { bucket.count += 1; };
-  req.rateClear = () => buckets.delete(key);
+  if (manual) {
+    // La place réservée est rendue quand la réponse part ; rateHit la transforme en essai compté.
+    bucket.pending += 1;
+    res.once('close', () => { bucket.pending = Math.max(0, bucket.pending - 1); });
+  }
+  req.rateHit = () => { prevHit(); bucket.count += 1; };
+  req.rateClear = () => { prevClear(); if (!sticky) bucket.count = 0; };
   next();
 };
 

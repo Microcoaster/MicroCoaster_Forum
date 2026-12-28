@@ -631,6 +631,9 @@
     "merged": "The accounts have been merged.",
     "merge_bad": "Cannot attach: this needs an unclaimed imported account and an existing registered account.",
     "imported": "Imported from Discord",
-    "claim_ask_team": "This username belongs to a Discord member. If that is you, sign up under another name and ask the team to attach your Discord posts."
+    "claim_ask_team": "This username belongs to a Discord member. If that is you, sign up under another name and ask the team to attach your Discord posts.",
+    "link_title": "Discord",
+    "link_button": "Link my Discord account",
+    "link_help": "Link your Discord account to sign in with it next time."
   }
 }
