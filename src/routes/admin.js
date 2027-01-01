@@ -99,7 +99,6 @@ module.exports = (db) => {
     );
     if (done.changes) {
       log(req, report ? report.author_id : null, 'report', `${status} · #${report ? report.post_id : '?'}`);
-      res.flash('success', 'admin.report_done');
     } else {
       res.flash('info', 'admin.report_stale');
     }
@@ -196,7 +195,6 @@ module.exports = (db) => {
       );
     });
     log(req, target.id, 'merge', `${source.username} → ${target.username}`);
-    res.flash('success', 'discord.merged');
     res.redirect(`/u/${target.username}`);
   });
 
@@ -224,7 +222,6 @@ module.exports = (db) => {
     } else {
       return next(httpError(400, 'error.bad_request'));
     }
-    res.flash('success', 'admin.sanction_done');
     res.redirect(`/u/${target.username}`);
   });
 
@@ -401,7 +398,6 @@ module.exports = (db) => {
         db.run("UPDATE users SET role = 'member' WHERE id = ? AND role = 'premium'", row.used_by);
       }
     }
-    res.flash('success', 'warranty.revoked_done');
     res.redirect('/admin/codes');
   });
 

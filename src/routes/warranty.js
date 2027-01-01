@@ -29,7 +29,6 @@ module.exports = (db) => {
       return page(req, res.status(400), { value, error: req.t(`warranty.error_${result.error}`) });
     }
     req.rateClear();
-    res.flash('success', 'warranty.activated');
     res.redirect('/activate');
   });
 

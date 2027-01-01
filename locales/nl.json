@@ -146,7 +146,6 @@
     "locked_notice": "Deze thread is gesloten en accepteert geen reacties meer.",
     "new_replies": "Er zijn nieuwe reacties",
     "delete_confirm": "Deze thread en alle reacties verwijderen?",
-    "deleted": "De thread is verwijderd.",
     "tips_title": "Voor een goede thread",
     "tip_1": "Een duidelijke titel levert de juiste antwoorden op.",
     "tip_2": "Een foto zegt meer dan tien regels: sleep hem in de post.",
@@ -169,14 +168,12 @@
     "edit": "Bewerken",
     "delete": "Verwijderen",
     "delete_confirm": "Deze post verwijderen?",
-    "deleted": "De post is verwijderd.",
     "report": "Melden"
   },
   "report": {
     "reason": "Reden",
     "send": "Melding versturen",
     "reason_required": "Vertel ons waarom je deze post meldt.",
-    "sent": "Melding naar de moderators gestuurd.",
     "own": "Je kunt je eigen bericht niet melden."
   },
   "editor": {
@@ -285,10 +282,8 @@
     "email_taken": "Er gebruikt al een account dit adres.",
     "password_short": "Het wachtwoord moet minstens 8 tekens lang zijn.",
     "rules_required": "Je moet de regels accepteren om te registreren.",
-    "welcome": "Welkom, {name}! Stel je voor wanneer je wilt.",
     "photo_login": "Je layout wacht op je.",
-    "photo_register": "Elke layout begint met één onderdeel.",
-    "claimed": "Welkom, {name}: je Discord-posts horen nu bij dit account."
+    "photo_register": "Elke layout begint met één onderdeel."
   },
   "settings": {
     "title": "Instellingen",
@@ -310,7 +305,6 @@
     "password_help": "Minstens 8 tekens. Je andere apparaten worden uitgelogd.",
     "change_password": "Wachtwoord wijzigen",
     "wrong_password": "Het huidige wachtwoord klopt niet.",
-    "password_changed": "Wachtwoord gewijzigd.",
     "account": "Account",
     "account_help": "Wil je je gebruikersnaam of e-mail wijzigen? Dien een aanvraag in bij het team.",
     "cover": "Profielbanner",
@@ -451,7 +445,6 @@
     "dur_forever": "Permanent",
     "reason": "Reden",
     "apply": "Toepassen",
-    "sanction_done": "De straf is bijgewerkt.",
     "structure_lead": "Categorieën groeperen de forums. Positie bepaalt de volgorde, de kleinste eerst.",
     "name_fr": "Naam (Frans)",
     "name_en": "Naam (Engels)",
@@ -467,7 +460,6 @@
     "forum_not_empty": "Dit forum bevat threads: verplaats ze voordat je het verwijdert.",
     "category_not_empty": "Deze categorie bevat forums: verplaats ze voordat je haar verwijdert.",
     "users_capped": "Alleen de eerste 100 accounts worden getoond: gebruik de zoekfunctie.",
-    "report_done": "Melding bijgewerkt.",
     "report_stale": "Deze melding was al afgehandeld.",
     "badges": "Badges",
     "set_badges": "Badges opslaan"
@@ -569,7 +561,6 @@
     "order": "Bestelling",
     "where": "De code staat in de bevestigingsmail van je bestelling. Streepjes en kleine letters zijn toegestaan.",
     "submit": "Activeren",
-    "activated": "Je garantie is geactiveerd. Bedankt voor je aankoop!",
     "error_format": "Deze code heeft niet de juiste vorm. Hij ziet eruit als MC-XXXX-XXXX-XXXX.",
     "error_unknown": "Deze code is onbekend. Controleer hem in je bestelmail.",
     "error_used": "Deze code is al door een ander account geactiveerd.",
@@ -600,7 +591,6 @@
     "created": "Aangemaakt",
     "revoke": "Intrekken",
     "revoke_confirm": "Deze code intrekken? Hij kan dan niet meer worden geactiveerd.",
-    "revoked_done": "De code is ingetrokken.",
     "none": "Nog geen codes",
     "none_hint": "Maak één code per bestelling aan en stuur die naar de koper.",
     "on_discord": "Je Premium-status is overgenomen van Discord: je hoeft geen code in te vullen."
@@ -628,7 +618,6 @@
     "merge": "Aan account koppelen",
     "merge_ph": "Naam van het geregistreerde account",
     "merge_confirm": "Dit geïmporteerde account aan het opgegeven account koppelen? Berichten, rol en badges gaan mee, daarna wordt het verwijderd.",
-    "merged": "De accounts zijn samengevoegd.",
     "merge_bad": "Koppelen lukt niet: er is een niet-geclaimd geïmporteerd account en een bestaand geregistreerd account nodig.",
     "imported": "Geïmporteerd van Discord",
     "claim_ask_team": "Deze gebruikersnaam is van een Discord-lid. Ben jij dat, registreer dan onder een andere naam en vraag het team om je Discord-berichten te koppelen.",

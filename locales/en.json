@@ -146,7 +146,6 @@
     "locked_notice": "This thread is locked and no longer accepts replies.",
     "new_replies": "New replies have arrived",
     "delete_confirm": "Delete this thread and all its replies?",
-    "deleted": "The thread was deleted.",
     "tips_title": "For a good thread",
     "tip_1": "A precise title brings the right answers.",
     "tip_2": "A photo is worth ten lines: drop it into the post.",
@@ -169,14 +168,12 @@
     "edit": "Edit",
     "delete": "Delete",
     "delete_confirm": "Delete this post?",
-    "deleted": "The post was deleted.",
     "report": "Report"
   },
   "report": {
     "reason": "Reason",
     "send": "Send report",
     "reason_required": "Tell us why you are reporting this post.",
-    "sent": "Report sent to the moderators.",
     "own": "You cannot report your own post."
   },
   "editor": {
@@ -285,10 +282,8 @@
     "email_taken": "An account already uses this address.",
     "password_short": "The password must be at least 8 characters long.",
     "rules_required": "You need to accept the rules to sign up.",
-    "welcome": "Welcome, {name}! Introduce yourself whenever you like.",
     "photo_login": "Your layout is waiting.",
-    "photo_register": "Every layout starts with one part.",
-    "claimed": "Welcome, {name}: your Discord posts are now attached to this account."
+    "photo_register": "Every layout starts with one part."
   },
   "settings": {
     "title": "Settings",
@@ -310,7 +305,6 @@
     "password_help": "At least 8 characters. Your other devices will be logged out.",
     "change_password": "Change password",
     "wrong_password": "The current password does not match.",
-    "password_changed": "Password changed.",
     "account": "Account",
     "account_help": "To change your username or email, open a request with the team.",
     "cover": "Profile banner",
@@ -451,7 +445,6 @@
     "dur_forever": "Permanent",
     "reason": "Reason",
     "apply": "Apply",
-    "sanction_done": "The sanction was updated.",
     "structure_lead": "Categories group the forums. Position sets the display order, smallest first.",
     "name_fr": "Name (French)",
     "name_en": "Name (English)",
@@ -467,7 +460,6 @@
     "forum_not_empty": "This forum contains threads: move them before deleting it.",
     "category_not_empty": "This category contains forums: move them before deleting it.",
     "users_capped": "Only the first 100 accounts are shown: use the search.",
-    "report_done": "Report updated.",
     "report_stale": "This report had already been handled.",
     "badges": "Badges",
     "set_badges": "Save badges"
@@ -569,7 +561,6 @@
     "order": "Order",
     "where": "The code is in your order confirmation email. Dashes and lowercase letters are accepted.",
     "submit": "Activate",
-    "activated": "Your warranty is active. Thank you for your purchase!",
     "error_format": "This code is not in the right format. It looks like MC-XXXX-XXXX-XXXX.",
     "error_unknown": "This code is not recognised. Check it against your order email.",
     "error_used": "This code has already been activated by another account.",
@@ -600,7 +591,6 @@
     "created": "Created",
     "revoke": "Revoke",
     "revoke_confirm": "Revoke this code? It can no longer be activated.",
-    "revoked_done": "The code has been revoked.",
     "none": "No codes yet",
     "none_hint": "Create one code per order, then send it to the buyer.",
     "on_discord": "Your Premium status was carried over from Discord: you have no code to enter."
@@ -628,7 +618,6 @@
     "merge": "Attach to an account",
     "merge_ph": "Username of the registered account",
     "merge_confirm": "Attach this imported account to the given one? Its posts, role and badges move over, then it is deleted.",
-    "merged": "The accounts have been merged.",
     "merge_bad": "Cannot attach: this needs an unclaimed imported account and an existing registered account.",
     "imported": "Imported from Discord",
     "claim_ask_team": "This username belongs to a Discord member. If that is you, sign up under another name and ask the team to attach your Discord posts.",

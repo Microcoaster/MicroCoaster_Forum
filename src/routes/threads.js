@@ -226,7 +226,6 @@ module.exports = (db) => {
     if (post.user_id !== req.user.id) {
       logAction(req, post.user_id, post.is_first ? 'delete_thread' : 'delete_post', thread.title);
     }
-    res.flash('success', post.is_first ? 'thread.deleted' : 'post.deleted');
     if (post.is_first) {
       const board = db.get('SELECT slug FROM forums WHERE id = ?', thread.forum_id);
       return res.redirect(`/f/${board.slug}`);
@@ -271,7 +270,6 @@ module.exports = (db) => {
         now()
       );
     }
-    res.flash('success', 'report.sent');
     res.redirect(forum.postUrl(db, thread, post.id));
   });
 

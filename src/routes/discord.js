@@ -98,7 +98,6 @@ module.exports = (db, { fetchImpl = fetch, settings = config.discordAuth } = {})
       if (req.user) {
         if (linked && linked.id !== req.user.id) return fail('discord.already_linked');
         db.run('UPDATE users SET discord_id = ? WHERE id = ?', discordId, req.user.id);
-        res.flash('success', 'discord.linked');
         return res.redirect('/settings');
       }
 
@@ -123,7 +122,6 @@ module.exports = (db, { fetchImpl = fetch, settings = config.discordAuth } = {})
             `${linked.username} (Discord)`,
             now()
           );
-          res.flash('success', 'auth.claimed', { name: linked.username });
         }
         auth.createSession(db, res, linked.id);
         return res.redirect('/');
@@ -144,7 +142,6 @@ module.exports = (db, { fetchImpl = fetch, settings = config.discordAuth } = {})
         now()
       );
       auth.createSession(db, res, id);
-      res.flash('success', 'auth.welcome', { name: username });
       res.redirect('/');
     } catch (err) {
       next(err);

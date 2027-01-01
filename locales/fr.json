@@ -146,7 +146,6 @@
     "locked_notice": "Ce sujet est verrouillé : il n’accepte plus de réponses.",
     "new_replies": "De nouvelles réponses sont arrivées",
     "delete_confirm": "Supprimer ce sujet et toutes ses réponses ?",
-    "deleted": "Le sujet a été supprimé.",
     "tips_title": "Pour un bon sujet",
     "tip_1": "Un titre précis attire les bonnes réponses.",
     "tip_2": "Une photo vaut dix lignes : glissez-la dans le message.",
@@ -169,14 +168,12 @@
     "edit": "Modifier",
     "delete": "Supprimer",
     "delete_confirm": "Supprimer ce message ?",
-    "deleted": "Le message a été supprimé.",
     "report": "Signaler"
   },
   "report": {
     "reason": "Motif",
     "send": "Envoyer le signalement",
     "reason_required": "Indiquez le motif du signalement.",
-    "sent": "Signalement transmis à la modération.",
     "own": "Vous ne pouvez pas signaler votre propre message."
   },
   "editor": {
@@ -285,10 +282,8 @@
     "email_taken": "Un compte utilise déjà cette adresse.",
     "password_short": "Le mot de passe doit compter au moins 8 caractères.",
     "rules_required": "Vous devez accepter la charte pour vous inscrire.",
-    "welcome": "Bienvenue, {name} ! Présentez-vous quand vous voulez.",
     "photo_login": "Votre circuit vous attend.",
-    "photo_register": "Chaque circuit commence par une pièce.",
-    "claimed": "Bienvenue, {name} : vos messages du Discord sont maintenant rattachés à ce compte."
+    "photo_register": "Chaque circuit commence par une pièce."
   },
   "settings": {
     "title": "Réglages",
@@ -310,7 +305,6 @@
     "password_help": "8 caractères au minimum. Vos autres appareils seront déconnectés.",
     "change_password": "Changer le mot de passe",
     "wrong_password": "Le mot de passe actuel ne correspond pas.",
-    "password_changed": "Mot de passe modifié.",
     "account": "Compte",
     "account_help": "Pour changer de pseudo ou d’adresse, ouvrez une demande auprès de l’équipe.",
     "cover": "Bannière du profil",
@@ -451,7 +445,6 @@
     "dur_forever": "Définitive",
     "reason": "Motif",
     "apply": "Appliquer",
-    "sanction_done": "La sanction a été mise à jour.",
     "structure_lead": "Les catégories regroupent les forums. La position règle l’ordre d’affichage, du plus petit au plus grand.",
     "name_fr": "Nom (français)",
     "name_en": "Nom (anglais)",
@@ -467,7 +460,6 @@
     "forum_not_empty": "Ce forum contient des sujets : déplacez-les avant de le supprimer.",
     "category_not_empty": "Cette catégorie contient des forums : déplacez-les avant de la supprimer.",
     "users_capped": "Seuls les 100 premiers comptes sont affichés : utilisez la recherche.",
-    "report_done": "Signalement mis à jour.",
     "report_stale": "Ce signalement avait déjà été traité.",
     "badges": "Insignes",
     "set_badges": "Enregistrer les insignes"
@@ -569,7 +561,6 @@
     "order": "Commande",
     "where": "Le code figure dans l’e-mail de confirmation de votre commande. Les tirets et les minuscules sont acceptés.",
     "submit": "Activer",
-    "activated": "Votre garantie est activée. Merci pour votre achat !",
     "error_format": "Ce code n’a pas la bonne forme. Il ressemble à MC-XXXX-XXXX-XXXX.",
     "error_unknown": "Ce code est inconnu. Vérifiez la saisie dans votre e-mail de commande.",
     "error_used": "Ce code a déjà été activé par un autre compte.",
@@ -600,7 +591,6 @@
     "created": "Créé",
     "revoke": "Révoquer",
     "revoke_confirm": "Révoquer ce code ? Il ne pourra plus être activé.",
-    "revoked_done": "Le code est révoqué.",
     "none": "Aucun code pour l’instant",
     "none_hint": "Créez un code par commande, puis envoyez-le à l’acheteur.",
     "on_discord": "Votre statut Premium a été repris du Discord : vous n’avez aucun code à saisir."
@@ -628,7 +618,6 @@
     "merge": "Rattacher à un compte",
     "merge_ph": "Pseudo du compte inscrit",
     "merge_confirm": "Rattacher ce compte importé au compte indiqué ? Ses messages, son rôle et ses insignes y seront transférés, puis il sera supprimé.",
-    "merged": "Les comptes sont réunis.",
     "merge_bad": "Rattachement impossible : il faut un compte importé non récupéré et un compte inscrit existant.",
     "imported": "Importé du Discord",
     "claim_ask_team": "Ce pseudo appartient à un membre du Discord. Si c’est vous, inscrivez-vous sous un autre nom et demandez à l’équipe de rattacher vos messages Discord.",

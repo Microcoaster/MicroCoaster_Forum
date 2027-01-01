@@ -146,7 +146,6 @@
     "locked_notice": "Este hilo está cerrado y ya no admite respuestas.",
     "new_replies": "Han llegado respuestas nuevas",
     "delete_confirm": "¿Eliminar este hilo y todas sus respuestas?",
-    "deleted": "Se ha eliminado el hilo.",
     "tips_title": "Para un buen hilo",
     "tip_1": "Un título preciso atrae las respuestas adecuadas.",
     "tip_2": "Una foto vale más que diez líneas: suéltala en el mensaje.",
@@ -169,14 +168,12 @@
     "edit": "Editar",
     "delete": "Eliminar",
     "delete_confirm": "¿Eliminar este mensaje?",
-    "deleted": "Se ha eliminado el mensaje.",
     "report": "Reportar"
   },
   "report": {
     "reason": "Motivo",
     "send": "Enviar reporte",
     "reason_required": "Cuéntanos por qué reportas este mensaje.",
-    "sent": "Reporte enviado a los moderadores.",
     "own": "No puedes denunciar tu propio mensaje."
   },
   "editor": {
@@ -285,10 +282,8 @@
     "email_taken": "Ya hay una cuenta con este correo.",
     "password_short": "La contraseña debe tener al menos 8 caracteres.",
     "rules_required": "Tienes que aceptar las normas para registrarte.",
-    "welcome": "¡Te damos la bienvenida, {name}! Preséntate cuando quieras.",
     "photo_login": "Tu circuito te espera.",
-    "photo_register": "Todo circuito empieza con una pieza.",
-    "claimed": "Te damos la bienvenida, {name}: tus mensajes de Discord ya están vinculados a esta cuenta."
+    "photo_register": "Todo circuito empieza con una pieza."
   },
   "settings": {
     "title": "Ajustes",
@@ -310,7 +305,6 @@
     "password_help": "Mínimo 8 caracteres. Se cerrará la sesión en tus otros dispositivos.",
     "change_password": "Cambiar contraseña",
     "wrong_password": "La contraseña actual no coincide.",
-    "password_changed": "Contraseña cambiada.",
     "account": "Cuenta",
     "account_help": "Para cambiar tu usuario o tu correo, abre una solicitud al equipo.",
     "cover": "Banner del perfil",
@@ -451,7 +445,6 @@
     "dur_forever": "Permanente",
     "reason": "Motivo",
     "apply": "Aplicar",
-    "sanction_done": "Se ha actualizado la sanción.",
     "structure_lead": "Las categorías agrupan los foros. La posición define el orden de aparición, de menor a mayor.",
     "name_fr": "Nombre (francés)",
     "name_en": "Nombre (inglés)",
@@ -467,7 +460,6 @@
     "forum_not_empty": "Este foro contiene hilos: muévelos antes de eliminarlo.",
     "category_not_empty": "Esta categoría contiene foros: muévelos antes de eliminarla.",
     "users_capped": "Solo se muestran las primeras 100 cuentas: usa el buscador.",
-    "report_done": "Reporte actualizado.",
     "report_stale": "Este reporte ya había sido gestionado.",
     "badges": "Insignias",
     "set_badges": "Guardar las insignias"
@@ -569,7 +561,6 @@
     "order": "Pedido",
     "where": "El código está en el correo de confirmación de tu pedido. Se aceptan guiones y minúsculas.",
     "submit": "Activar",
-    "activated": "Tu garantía está activada. ¡Gracias por tu compra!",
     "error_format": "Este código no tiene el formato correcto. Se parece a MC-XXXX-XXXX-XXXX.",
     "error_unknown": "Este código no se reconoce. Compruébalo en el correo de tu pedido.",
     "error_used": "Este código ya ha sido activado por otra cuenta.",
@@ -600,7 +591,6 @@
     "created": "Creado",
     "revoke": "Revocar",
     "revoke_confirm": "¿Revocar este código? Ya no podrá activarse.",
-    "revoked_done": "El código ha sido revocado.",
     "none": "Todavía no hay códigos",
     "none_hint": "Crea un código por pedido y envíalo al comprador.",
     "on_discord": "Tu estado Premium se ha recuperado de Discord: no tienes que introducir ningún código."
@@ -628,7 +618,6 @@
     "merge": "Unir a una cuenta",
     "merge_ph": "Nombre de la cuenta registrada",
     "merge_confirm": "¿Unir esta cuenta importada a la indicada? Sus mensajes, rol e insignias se transfieren y luego se elimina.",
-    "merged": "Las cuentas se han unido.",
     "merge_bad": "No se puede unir: hace falta una cuenta importada sin recuperar y una cuenta registrada existente.",
     "imported": "Importado de Discord",
     "claim_ask_team": "Este nombre de usuario pertenece a un miembro de Discord. Si eres tú, regístrate con otro nombre y pide al equipo que vincule tus mensajes de Discord.",

@@ -70,7 +70,7 @@
             <a href="/u/<%= user.username %>"><%- icon('user') %><%= t('nav.profile') %></a>
             <a href="/settings"><%- icon('settings') %><%= t('nav.settings') %></a>
             <a href="/tickets?view=mine"><%- icon('ticket') %><%= t('nav.my_tickets') %></a>
-            <a href="/activate"><%- icon('shield') %><%= t('warranty.short') %></a>
+            <a href="/activate"><%- icon('shield') %><%= t('warranty.title') %></a>
             <details class="menu-langs">
               <summary><%- icon('globe') %><span><%= t('nav.language') %></span><b><%= (langs.find((l) => l.code === lang) || {}).name || lang.toUpperCase() %></b></summary>
               <form method="post" action="/lang">

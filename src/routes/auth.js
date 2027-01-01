@@ -120,7 +120,6 @@ module.exports = (db) => {
       );
       req.rateHit();
       auth.createSession(db, res, id);
-      res.flash('success', 'auth.welcome', { name: username });
       res.redirect('/');
     } catch (err) {
       next(err);

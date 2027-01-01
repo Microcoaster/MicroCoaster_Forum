@@ -146,7 +146,6 @@
     "locked_notice": "Dieser Thread ist gesperrt und nimmt keine Antworten mehr an.",
     "new_replies": "Es gibt neue Antworten",
     "delete_confirm": "Diesen Thread und alle Antworten löschen?",
-    "deleted": "Der Thread wurde gelöscht.",
     "tips_title": "Für einen guten Thread",
     "tip_1": "Ein präziser Titel bringt die richtigen Antworten.",
     "tip_2": "Ein Foto sagt mehr als zehn Zeilen: zieh es in den Beitrag.",
@@ -169,14 +168,12 @@
     "edit": "Bearbeiten",
     "delete": "Löschen",
     "delete_confirm": "Diesen Beitrag löschen?",
-    "deleted": "Der Beitrag wurde gelöscht.",
     "report": "Melden"
   },
   "report": {
     "reason": "Grund",
     "send": "Meldung senden",
     "reason_required": "Sag uns, warum du diesen Beitrag meldest.",
-    "sent": "Meldung an die Moderation gesendet.",
     "own": "Du kannst deinen eigenen Beitrag nicht melden."
   },
   "editor": {
@@ -285,10 +282,8 @@
     "email_taken": "Ein Konto nutzt diese Adresse bereits.",
     "password_short": "Das Passwort muss mindestens 8 Zeichen lang sein.",
     "rules_required": "Du musst die Regeln akzeptieren, um dich zu registrieren.",
-    "welcome": "Willkommen, {name}! Stell dich vor, wann du magst.",
     "photo_login": "Dein Layout wartet.",
-    "photo_register": "Jedes Layout beginnt mit einem Teil.",
-    "claimed": "Willkommen, {name}: Deine Discord-Beiträge gehören jetzt zu diesem Konto."
+    "photo_register": "Jedes Layout beginnt mit einem Teil."
   },
   "settings": {
     "title": "Einstellungen",
@@ -310,7 +305,6 @@
     "password_help": "Mindestens 8 Zeichen. Deine anderen Geräte werden abgemeldet.",
     "change_password": "Passwort ändern",
     "wrong_password": "Das aktuelle Passwort stimmt nicht.",
-    "password_changed": "Passwort geändert.",
     "account": "Konto",
     "account_help": "Um Benutzernamen oder E-Mail zu ändern, stell eine Anfrage ans Team.",
     "cover": "Profilbanner",
@@ -451,7 +445,6 @@
     "dur_forever": "Dauerhaft",
     "reason": "Grund",
     "apply": "Anwenden",
-    "sanction_done": "Die Sanktion wurde aktualisiert.",
     "structure_lead": "Kategorien fassen die Foren zusammen. Die Position legt die Reihenfolge fest, die kleinste zuerst.",
     "name_fr": "Name (Französisch)",
     "name_en": "Name (Englisch)",
@@ -467,7 +460,6 @@
     "forum_not_empty": "Dieses Forum enthält Threads: Verschieb sie, bevor du es löschst.",
     "category_not_empty": "Diese Kategorie enthält Foren: Verschieb sie, bevor du sie löschst.",
     "users_capped": "Es werden nur die ersten 100 Konten angezeigt: Nutz die Suche.",
-    "report_done": "Meldung aktualisiert.",
     "report_stale": "Diese Meldung wurde bereits bearbeitet.",
     "badges": "Abzeichen",
     "set_badges": "Abzeichen speichern"
@@ -569,7 +561,6 @@
     "order": "Bestellung",
     "where": "Der Code steht in der Bestätigungs-E-Mail deiner Bestellung. Bindestriche und Kleinbuchstaben werden akzeptiert.",
     "submit": "Aktivieren",
-    "activated": "Deine Garantie ist aktiviert. Danke für deinen Kauf!",
     "error_format": "Dieser Code hat nicht das richtige Format. Er sieht aus wie MC-XXXX-XXXX-XXXX.",
     "error_unknown": "Dieser Code ist unbekannt. Vergleiche ihn mit deiner Bestell-E-Mail.",
     "error_used": "Dieser Code wurde bereits von einem anderen Konto aktiviert.",
@@ -600,7 +591,6 @@
     "created": "Erstellt",
     "revoke": "Widerrufen",
     "revoke_confirm": "Diesen Code widerrufen? Er kann dann nicht mehr aktiviert werden.",
-    "revoked_done": "Der Code wurde widerrufen.",
     "none": "Noch keine Codes",
     "none_hint": "Erstelle einen Code pro Bestellung und sende ihn dem Käufer.",
     "on_discord": "Dein Premium-Status wurde von Discord übernommen: Du musst keinen Code eingeben."
@@ -628,7 +618,6 @@
     "merge": "Mit Konto zusammenführen",
     "merge_ph": "Name des registrierten Kontos",
     "merge_confirm": "Dieses importierte Konto mit dem angegebenen zusammenführen? Beiträge, Rolle und Abzeichen werden übertragen, dann wird es gelöscht.",
-    "merged": "Die Konten wurden zusammengeführt.",
     "merge_bad": "Zusammenführen nicht möglich: Es braucht ein nicht übernommenes importiertes Konto und ein bestehendes registriertes Konto.",
     "imported": "Von Discord importiert",
     "claim_ask_team": "Dieser Benutzername gehört einem Discord-Mitglied. Wenn du das bist, registriere dich unter einem anderen Namen und bitte das Team, deine Discord-Beiträge zuzuordnen.",

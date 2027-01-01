@@ -131,7 +131,6 @@ module.exports = (db) => {
       db.run('UPDATE users SET password_hash = ? WHERE id = ?', await auth.hashPassword(next_), req.user.id);
       // Les autres appareils sont déconnectés ; celui-ci reste ouvert.
       auth.destroyUserSessions(db, req.user.id, req.sessionId);
-      res.flash('success', 'settings.password_changed');
       res.redirect('/settings');
     } catch (err) {
       next(err);
