@@ -102,6 +102,23 @@
     </dl>
     <p class="small muted"><%= t('settings.account_help') %></p>
   </section>
+
+  <form method="post" action="/settings/email" class="form card">
+    <h2 class="card-title"><%= t('settings.email_title') %></h2>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field">
+      <label for="new_email"><%= t('settings.new_email') %></label>
+      <input id="new_email" name="email" type="email" value="<%= locals.newEmail || '' %>" autocomplete="email" required aria-describedby="ne-help">
+      <p class="field-help" id="ne-help"><%= t('auth.email_help') %></p>
+      <% if (errors.email) { %><p class="field-error" role="alert"><%= errors.email %></p><% } %>
+    </div>
+    <div class="field">
+      <label for="email_password"><%= t('settings.current_password') %></label>
+      <input id="email_password" name="email_password" type="password" autocomplete="current-password" required>
+      <% if (errors.email_password) { %><p class="field-error" role="alert"><%= errors.email_password %></p><% } %>
+    </div>
+    <div class="form-actions"><button class="btn"><%= t('settings.change_email') %></button></div>
+  </form>
 </div>
 
 <%- include('partials/foot') %>

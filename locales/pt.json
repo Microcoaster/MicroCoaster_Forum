@@ -310,7 +310,10 @@
     "change_password": "Alterar palavra-passe",
     "wrong_password": "A palavra-passe atual não corresponde.",
     "account": "Conta",
-    "account_help": "Para mudar o nome de utilizador ou o email, abrir um pedido à equipa.",
+    "account_help": "Para alterar o nome de utilizador, abra um pedido junto da equipa.",
+    "email_title": "Alterar o endereço de e-mail",
+    "new_email": "Novo endereço de e-mail",
+    "change_email": "Alterar o endereço",
     "cover": "Banner do perfil",
     "cover_auto": "Automático",
     "cover_help": "A imagem mostrada no topo do perfil."

@@ -310,7 +310,10 @@
     "change_password": "Cambia password",
     "wrong_password": "La password attuale non corrisponde.",
     "account": "Account",
-    "account_help": "Per cambiare nome utente o email, apri una richiesta al team.",
+    "account_help": "Per cambiare il nome utente, apri una richiesta al team.",
+    "email_title": "Cambia indirizzo e-mail",
+    "new_email": "Nuovo indirizzo e-mail",
+    "change_email": "Cambia indirizzo",
     "cover": "Banner del profilo",
     "cover_auto": "Automatico",
     "cover_help": "L’immagine mostrata in cima al tuo profilo."

@@ -310,7 +310,10 @@
     "change_password": "Change password",
     "wrong_password": "The current password does not match.",
     "account": "Account",
-    "account_help": "To change your username or email, open a request with the team.",
+    "account_help": "To change your username, open a request with the team.",
+    "email_title": "Change email address",
+    "new_email": "New email address",
+    "change_email": "Change address",
     "cover": "Profile banner",
     "cover_auto": "Automatic",
     "cover_help": "The image shown at the top of your profile."

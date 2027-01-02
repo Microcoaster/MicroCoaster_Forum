@@ -310,7 +310,10 @@
     "change_password": "Changer le mot de passe",
     "wrong_password": "Le mot de passe actuel ne correspond pas.",
     "account": "Compte",
-    "account_help": "Pour changer de pseudo ou d’adresse, ouvrez une demande auprès de l’équipe.",
+    "account_help": "Pour changer de pseudo, ouvrez une demande auprès de l’équipe.",
+    "email_title": "Changer d’adresse e-mail",
+    "new_email": "Nouvelle adresse e-mail",
+    "change_email": "Changer l’adresse",
     "cover": "Bannière du profil",
     "cover_auto": "Automatique",
     "cover_help": "L’image affichée en haut de votre profil."

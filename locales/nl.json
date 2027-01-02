@@ -310,7 +310,10 @@
     "change_password": "Wachtwoord wijzigen",
     "wrong_password": "Het huidige wachtwoord klopt niet.",
     "account": "Account",
-    "account_help": "Wil je je gebruikersnaam of e-mail wijzigen? Dien een aanvraag in bij het team.",
+    "account_help": "Open een verzoek bij het team om je gebruikersnaam te wijzigen.",
+    "email_title": "E-mailadres wijzigen",
+    "new_email": "Nieuw e-mailadres",
+    "change_email": "Adres wijzigen",
     "cover": "Profielbanner",
     "cover_auto": "Automatisch",
     "cover_help": "De afbeelding bovenaan je profiel."

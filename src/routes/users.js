@@ -12,6 +12,8 @@ const clean = (value, max) => String(value || '').trim().slice(0, max);
 
 // Nom affiché : lettres, chiffres, espaces et quelques signes, de 2 à 30 caractères.
 const DISPLAY_NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._'-]{1,29}$/u;
+// Même règle qu'à l'inscription : sans retour en arrière coûteux, longueur contrôlée avant.
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 const RESERVED = new Set(['admin', 'administrator', 'moderator', 'support', 'staff', 'microcoaster', 'system']);
 
 module.exports = (db) => {
@@ -157,6 +159,26 @@ module.exports = (db) => {
       db.run('UPDATE users SET password_hash = ? WHERE id = ?', await auth.hashPassword(next_), req.user.id);
       // Les autres appareils sont déconnectés ; celui-ci reste ouvert.
       auth.destroyUserSessions(db, req.user.id, req.sessionId);
+      res.redirect('/settings');
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // Changer d'adresse demande le mot de passe actuel : une session laissée
+  // ouverte ne suffit pas à détourner le compte.
+  router.post('/settings/email', auth.requireUser, auth.rateLimit('email', 8, 600), async (req, res, next) => {
+    try {
+      const email = String(req.body.email || '').trim().toLowerCase();
+      const row = db.get('SELECT password_hash FROM users WHERE id = ?', req.user.id);
+      const errors = {};
+      if (email.length > 254 || !EMAIL.test(email)) errors.email = req.t('auth.email_invalid');
+      else if (db.get('SELECT 1 AS x FROM users WHERE email = ? AND id <> ?', email, req.user.id)) errors.email = req.t('auth.email_taken');
+      if (!(await auth.verifyPassword(String(req.body.email_password || ''), row.password_hash))) {
+        errors.email_password = req.t('settings.wrong_password');
+      }
+      if (Object.keys(errors).length > 0) return renderSettings(req, res, { errors, newEmail: email });
+      db.run('UPDATE users SET email = ? WHERE id = ?', email, req.user.id);
       res.redirect('/settings');
     } catch (err) {
       next(err);
