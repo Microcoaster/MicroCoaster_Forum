@@ -24,7 +24,7 @@
           <% const [what, value] = m.body.split(':'); %>
           <li class="chat-event">
             <span>
-              <b><%= m.username || t('user.deleted') %></b>
+              <b><%= m.username ? shown(m.username) : t('user.deleted') %></b>
               <% if (what === 'status') { %><%= t('ticket.ev_status') %> <span class="status status-<%= value %>"><%= t('ticket.status_' + value) %></span>
               <% } else if (what === 'priority') { %><%= t('ticket.ev_priority') %> <span class="prio prio-<%= value %>"><%= t('ticket.prio_' + value) %></span>
               <% } else { %><%= value ? t('ticket.ev_assign', { name: value }) : t('ticket.ev_unassign') %><% } %>
@@ -107,7 +107,7 @@
           <label for="k-assign"><%= t('ticket.assignee') %></label>
           <select id="k-assign" name="assigned_to">
             <option value=""><%= t('ticket.unassigned') %></option>
-            <% for (const m of team) { %><option value="<%= m.id %>" <%= ticket.assigned_to === m.id ? 'selected' : '' %>><%= m.username %></option><% } %>
+            <% for (const m of team) { %><option value="<%= m.id %>" <%= ticket.assigned_to === m.id ? 'selected' : '' %>><%= shown(m.username) %></option><% } %>
           </select>
         </div>
         <button class="btn btn-block btn-sm"><%= t('form.save') %></button>

@@ -165,7 +165,7 @@ module.exports = (db) => {
     const source = db.get('SELECT * FROM users WHERE id = ?', parseInt(req.params.id, 10) || 0);
     const target = db.get('SELECT * FROM users WHERE username = ?', clean(req.body.into, 20));
     const usable = (hash) => hash !== 'unclaimed' && hash !== 'locked';
-    if (!source || !target || source.id === target.id || source.password_hash !== 'unclaimed' || !usable(target.password_hash)) {
+    if (!source || !target || source.id === target.id || usable(source.password_hash) || !usable(target.password_hash)) {
       res.flash('error', 'discord.merge_bad');
       return res.redirect(source ? `/u/${source.username}` : '/admin/users');
     }
@@ -178,16 +178,23 @@ module.exports = (db) => {
       }
       // « discord » marque un compte importé : le compte réel ne le reprend pas.
       const badges = [...new Set([...String(target.badges || '').split(','), ...String(source.badges || '').split(',')].filter((b) => b && b !== 'discord'))].join(',');
-      const role = target.role === 'member' && source.role === 'premium' ? 'premium' : target.role;
+      // Le rôle le plus élevé des deux l'emporte : un compte d'équipe importé garde son rang.
+      const role = auth.rank(source) > auth.rank(target) || (target.role === 'member' && source.role === 'premium') ? source.role : target.role;
+      const name = req.body.take_name ? source.username : target.username;
       db.run('DELETE FROM users WHERE id = ?', source.id);
       db.run(
-        `UPDATE users SET role = ?, badges = ?, discord_id = COALESCE(discord_id, ?), avatar = COALESCE(avatar, ?),
+        `UPDATE users SET username = ?, display_name = COALESCE(display_name, ?), role = ?, badges = ?, discord_id = COALESCE(discord_id, ?), avatar = COALESCE(avatar, ?),
+           cover = COALESCE(cover, ?), title = CASE WHEN title = '' THEN ? ELSE title END,
            post_count = post_count + ?, thread_count = thread_count + ?, reputation = reputation + ?,
            created_at = MIN(created_at, ?) WHERE id = ?`,
+        name,
+        req.body.take_name ? null : source.username,
         role,
         badges,
         source.discord_id,
         source.avatar,
+        source.cover,
+        source.title,
         source.post_count,
         source.thread_count,
         source.reputation,
@@ -195,8 +202,10 @@ module.exports = (db) => {
         target.id
       );
     });
+    const kept = req.body.take_name ? source.username : target.username;
+    if (req.app.locals.resetTones) req.app.locals.resetTones();
     log(req, target.id, 'merge', `${source.username} → ${target.username}`);
-    res.redirect(`/u/${target.username}`);
+    res.redirect(`/u/${kept}`);
   });
 
   // Un compte importé n'a pas de mot de passe. Ce lien, à usage unique, laisse

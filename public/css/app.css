@@ -6236,7 +6236,23 @@ html {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 12px;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 14px;
+}
+.notice-access > .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+.notice-access > span {
+  flex: 1;
+  min-width: 220px;
 }
 .notice-merge label {
   font-weight: 600;
@@ -6245,6 +6261,11 @@ html {
   flex: 1;
   min-width: 180px;
   height: 36px;
+}
+.pcover-handle {
+  margin: 2px 0 0;
+  font-size: 14px;
+  opacity: 0.75;
 }
 .access-link {
   padding: 12px 14px;

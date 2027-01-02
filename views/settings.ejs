@@ -25,6 +25,12 @@
   <form method="post" action="/settings" class="form card">
     <h2 class="card-title"><%= t('settings.profile') %></h2>
     <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field">
+      <label for="display_name"><%= t('settings.display_name') %></label>
+      <input id="display_name" name="display_name" type="text" value="<%= values.display_name || '' %>" maxlength="30" placeholder="<%= user.username %>" aria-describedby="display-help">
+      <p class="field-help" id="display-help"><%= t('settings.display_help', { name: user.username }) %></p>
+      <% if (errors.display_name) { %><p class="field-error" role="alert"><%= errors.display_name %></p><% } %>
+    </div>
     <div class="field-row">
       <div class="field">
         <label for="title"><%= t('settings.user_title') %></label>

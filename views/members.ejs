@@ -31,7 +31,7 @@
         <a class="mcard" href="/u/<%= m.username %>">
           <span class="mcard-av"><%- avatar(m.username, m.avatar, 'lg') %><% if (m.last_seen_at > onlineSince) { %><span class="led on" title="<%= t('user.online') %>"></span><% } %></span>
           <span class="mcard-main">
-            <span class="<%= userClass(m.username, m.role) %>"><%= m.username %></span>
+            <span class="<%= userClass(m.username, m.role) %>"><%= shown(m.username) %></span>
             <%- roleBadge(m.role, m.badges) %>
             <small><%= m.title || t('members.since', { date: shortDate(m.created_at) }) %></small>
           </span>
@@ -51,7 +51,7 @@
     <h2 class="card-title" id="team-title"><%= t('members.team') %></h2>
     <ul>
       <% for (const m of team) { %>
-        <li><a class="teamchip" href="/u/<%= m.username %>"><%- avatar(m.username, m.avatar, 'sm') %><span class="<%= userClass(m.username, m.role) %>"><%= m.username %></span><%- roleBadge(m.role, m.badges) %></a></li>
+        <li><a class="teamchip" href="/u/<%= m.username %>"><%- avatar(m.username, m.avatar, 'sm') %><span class="<%= userClass(m.username, m.role) %>"><%= shown(m.username) %></span><%- roleBadge(m.role, m.badges) %></a></li>
       <% } %>
     </ul>
   </section>

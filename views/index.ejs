@@ -9,7 +9,7 @@
   </div>
   <div class="hero-in">
     <p class="kicker"><span class="kicker-dot"></span><%= t('home.eyebrow') %></p>
-    <h1 class="hero-title" data-split><%= user ? t('home.welcome_back', { name: user.username }) : t('home.title') %></h1>
+    <h1 class="hero-title" data-split><%= user ? t('home.welcome_back', { name: user.display_name || user.username }) : t('home.title') %></h1>
     <p class="hero-lead"><%= user ? t('home.member_lead') : t('home.lead') %></p>
     <div class="hero-cta">
       <% if (user) { %>

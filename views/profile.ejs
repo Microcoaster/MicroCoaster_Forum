@@ -9,7 +9,8 @@
   <div class="pcover-in">
     <span class="pcover-av"><%- avatar(profile.username, profile.avatar, 'xl') %><% if (online) { %><span class="pcover-on" title="<%= t('user.online') %>"></span><% } %></span>
     <div class="pcover-main">
-      <h1><%= profile.username %></h1>
+      <h1><%= profile.display_name || profile.username %></h1>
+      <% if (profile.display_name) { %><p class="pcover-handle">@<%= profile.username %></p><% } %>
       <p class="pcover-tags">
         <%- roleBadge(profile.role, profile.badges) %>
         <% if (profile.title) { %><span><%= profile.title %></span><% } %>
@@ -32,19 +33,19 @@
 
 <% if (profile.unclaimed) { %>
   <p class="notice notice-claim"><%- icon('discord') %><span><b><%= t('user.imported') %>.</b> <%= locals.discordLogin ? t('discord.claim_help') : t('user.imported_help') %></span><% if (!user) { %><% if (locals.discordLogin) { %><a class="btn btn-sm" href="/auth/discord"><%= t('discord.continue') %></a><% } %><% } %></p>
-  <% if (isAdmin) { %>
-    <form method="post" action="/admin/users/<%= profile.id %>/merge" class="notice notice-merge" data-confirm="<%= t('discord.merge_confirm') %>">
-      <input type="hidden" name="_csrf" value="<%= csrf %>">
-      <label for="merge-into"><%= t('discord.merge') %></label>
-      <input id="merge-into" name="into" type="text" required maxlength="20" placeholder="<%= t('discord.merge_ph') %>" autocomplete="off">
-      <button class="btn btn-sm"><%= t('discord.merge') %></button>
-    </form>
-  <% } %>
 <% } %>
 
 <% if (profile.no_password && isAdmin) { %>
-  <form method="post" action="/admin/users/<%= profile.id %>/access-link" class="notice notice-merge">
+  <form method="post" action="/admin/users/<%= profile.id %>/merge" class="notice notice-merge" data-confirm="<%= t('discord.merge_confirm') %>">
     <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label for="merge-into"><%= t('discord.merge') %></label>
+    <input id="merge-into" name="into" type="text" required maxlength="20" placeholder="<%= t('discord.merge_ph') %>" autocomplete="off">
+    <label class="check"><input type="checkbox" name="take_name" value="1"><span><%= t('discord.merge_name', { name: profile.username }) %></span></label>
+    <button class="btn btn-sm"><%= t('discord.merge') %></button>
+  </form>
+  <form method="post" action="/admin/users/<%= profile.id %>/access-link" class="notice notice-merge notice-access">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <%- icon('shield') %>
     <span><b><%= t('access.none') %></b> <%= t('access.none_help') %></span>
     <button class="btn btn-sm"><%= t('access.button') %></button>
   </form>

@@ -10,6 +10,10 @@ const { now } = require('../db');
 
 const clean = (value, max) => String(value || '').trim().slice(0, max);
 
+// Nom affiché : lettres, chiffres, espaces et quelques signes, de 2 à 30 caractères.
+const DISPLAY_NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._'-]{1,29}$/u;
+const RESERVED = new Set(['admin', 'administrator', 'moderator', 'support', 'staff', 'microcoaster', 'system']);
+
 module.exports = (db) => {
   const router = express.Router();
 
@@ -55,7 +59,7 @@ module.exports = (db) => {
     const profile = db.get(
       `SELECT id, username, role, badges, avatar, cover, title, bio, location, post_count, thread_count, reputation,
               created_at, last_seen_at, banned_until, muted_until, sanction_reason,
-              (password_hash = 'unclaimed') AS unclaimed,
+              display_name, (password_hash = 'unclaimed') AS unclaimed,
               (password_hash IN ('unclaimed', 'locked')) AS no_password
        FROM users WHERE username = ?`,
       req.params.username
@@ -105,10 +109,30 @@ module.exports = (db) => {
 
   router.post('/settings', auth.requireUser, (req, res) => {
     const lang = i18n.LANGS.includes(req.body.lang) ? req.body.lang : req.user.lang;
+    // Le nom affiché ne doit pas faire passer son auteur pour quelqu'un d'autre :
+    // ni le pseudo ni le nom affiché d'un autre compte, ni un nom réservé à l'équipe.
+    const display = clean(req.body.display_name, 40).replace(/\s+/g, ' ');
+    if (display && display !== (req.user.display_name || '')) {
+      const bad =
+        !DISPLAY_NAME.test(display) ||
+        RESERVED.has(display.toLowerCase()) ||
+        db.get(
+          'SELECT 1 AS x FROM users WHERE id <> ?1 AND (lower(username) = lower(?2) OR lower(display_name) = lower(?2))',
+          req.user.id,
+          display
+        );
+      if (bad) {
+        return renderSettings(req, res, {
+          values: { ...req.user, ...req.body, display_name: display },
+          errors: { display_name: req.t(DISPLAY_NAME.test(display) ? 'settings.display_taken' : 'settings.display_invalid') },
+        });
+      }
+    }
     // Un membre réduit au silence ne publie pas non plus par son profil.
     const muted = req.user.muted_until && req.user.muted_until > now();
     db.run(
-      'UPDATE users SET title = ?, location = ?, bio = ?, lang = ?, cover = ? WHERE id = ?',
+      'UPDATE users SET display_name = ?, title = ?, location = ?, bio = ?, lang = ?, cover = ? WHERE id = ?',
+      display || null,
       muted ? req.user.title : clean(req.body.title, 40),
       muted ? req.user.location : clean(req.body.location, 40),
       muted ? req.user.bio : clean(req.body.bio, 1000),
@@ -116,6 +140,7 @@ module.exports = (db) => {
       view.COVER_CHOICES.includes(req.body.cover) ? req.body.cover : null,
       req.user.id
     );
+    if (req.app.locals.resetTones) req.app.locals.resetTones();
     res.redirect('/settings');
   });
 

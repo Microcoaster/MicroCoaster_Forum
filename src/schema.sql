@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS users (
   avatar TEXT,
   lang TEXT,
   cover TEXT,
+  -- Nom affiché dans l'interface ; le pseudo reste l'identité de connexion et l'adresse du profil.
+  display_name TEXT,
   -- Insignes attribués par l'équipe, séparés par des virgules : founder, management, team, developer, creator, patreon, enthusiast.
   badges TEXT NOT NULL DEFAULT '',
   -- Identifiant du compte Discord : sert à rendre un compte importé à la bonne personne.

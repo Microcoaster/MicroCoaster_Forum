@@ -50,7 +50,7 @@
             <strong><%= k.subject %></strong>
             <small>
               <%= t('ticket.cat_' + k.category) %>
-              <% if (view === 'queue') { %> · <span class="<%= userClass(k.username, k.role) %>"><%= k.username %></span><% } %>
+              <% if (view === 'queue') { %> · <span class="<%= userClass(k.username, k.role) %>"><%= shown(k.username) %></span><% } %>
               · <%= t('ticket.messages_n', { count: k.messages, n: k.messages }) %>
               · <%- when(k.updated_at) %>
             </small>

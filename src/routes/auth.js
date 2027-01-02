@@ -89,6 +89,7 @@ module.exports = (db) => {
         errors.username = req.t(res.locals.discordLogin ? 'discord.claim_with_discord' : 'discord.claim_ask_team');
       }
       if (existing && !errors.username) errors.username = req.t('auth.username_taken');
+      if (!errors.username && db.get('SELECT 1 AS x FROM users WHERE lower(display_name) = lower(?)', username)) errors.username = req.t('auth.username_taken');
       if (email.length > 254 || !EMAIL.test(email)) errors.email = req.t('auth.email_invalid');
       else if (db.get('SELECT 1 AS x FROM users WHERE email = ? AND id IS NOT ?', email, null)) errors.email = req.t('auth.email_taken');
       if (password.length < 8 || password.length > 200) errors.password = req.t('auth.password_short');

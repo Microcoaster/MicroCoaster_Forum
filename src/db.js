@@ -26,6 +26,7 @@ function open(file) {
   // Colonnes ajoutées après la première version : une base existante les reçoit ici.
   const columns = raw.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
   if (!columns.includes('cover')) raw.exec('ALTER TABLE users ADD COLUMN cover TEXT');
+  if (!columns.includes('display_name')) raw.exec('ALTER TABLE users ADD COLUMN display_name TEXT');
   if (!columns.includes('discord_id')) raw.exec('ALTER TABLE users ADD COLUMN discord_id TEXT');
   raw.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_discord ON users(discord_id) WHERE discord_id IS NOT NULL');
   if (!columns.includes('badges')) raw.exec("ALTER TABLE users ADD COLUMN badges TEXT NOT NULL DEFAULT ''");

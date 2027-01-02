@@ -64,7 +64,7 @@
         <details class="menu">
           <summary aria-label="<%= t('nav.account') %>">
             <%- avatar(user.username, user.avatar, 'sm') %>
-            <span class="menu-name"><%= user.username %></span>
+            <span class="menu-name"><%= user.display_name || user.username %></span>
           </summary>
           <div class="menu-pop">
             <a href="/u/<%= user.username %>"><%- icon('user') %><%= t('nav.profile') %></a>

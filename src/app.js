@@ -33,10 +33,15 @@ function createApp(db, options = {}) {
   // insigne donné par l'équipe : leur liste est courte, on la garde en mémoire.
   const TONES = ['management', 'team', 'creator', 'patreon', 'enthusiast'];
   let tones = new Map();
+  let names = new Map();
   let tonesAt = 0;
   const toneOf = (name) => {
     if (Date.now() - tonesAt > 30000) {
       tones = new Map();
+      names = new Map();
+      for (const u of db.all("SELECT username, display_name FROM users WHERE display_name IS NOT NULL AND display_name <> ''")) {
+        names.set(u.username, u.display_name);
+      }
       for (const u of db.all("SELECT username, badges FROM users WHERE badges NOT IN ('', 'discord')")) {
         const own = String(u.badges).split(',');
         const tone = TONES.find((t) => own.includes(t));
@@ -49,6 +54,11 @@ function createApp(db, options = {}) {
   // Après un changement d'insigne, la couleur se met à jour sans attendre les 30 secondes.
   const resetTones = () => {
     tonesAt = 0;
+  };
+  /** Nom montré à l'écran : le nom d'affichage s'il existe, sinon le pseudo. */
+  const shown = (name) => {
+    toneOf(name);
+    return names.get(name) || name;
   };
   const userClass = (name, role) => {
     const tone = toneOf(name);
@@ -177,11 +187,12 @@ function createApp(db, options = {}) {
       when: (s) => `<time datetime="${helpers.iso(s)}" title="${view.esc(helpers.fullDate(s))}">${view.esc(helpers.ago(s))}</time>`,
       userLink: (name, role) =>
         name
-          ? `<a class="${userClass(name, role)}" href="/u/${view.esc(name)}">${view.esc(name)}</a>`
+          ? `<a class="${userClass(name, role)}" href="/u/${view.esc(name)}">${view.esc(shown(name))}</a>`
           : `<span class="user">${view.esc(helpers.t('user.deleted'))}</span>`,
       // Le rôle (droits) d'abord, puis les insignes donnés par l'équipe. Un membre
       // de l'équipe sans droits d'administration porte quand même la pastille de l'équipe.
       userClass,
+      shown,
       roleBadge: (role, badges) => {
         const extra = String(badges || '').split(',').filter((b) => view.BADGES.includes(b));
         const pill = (kind, label) =>
