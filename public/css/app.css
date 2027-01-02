@@ -6246,6 +6246,14 @@ html {
   min-width: 180px;
   height: 36px;
 }
+.access-link {
+  padding: 12px 14px;
+  background: var(--sunken, var(--raised));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 .pcover-discord {
   display: inline-flex;
   align-items: center;

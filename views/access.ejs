@@ -1,0 +1,34 @@
+<%- include('partials/head') %>
+
+<div class="auth">
+  <aside class="auth-photo">
+    <%- photo('legacy-curve', { sizes: '(max-width: 860px) 100vw, 550px', eager: true }) %>
+    <p class="kicker"><span class="kicker-dot"></span>Founders · Legacy · Zephyr</p>
+    <h2><%= t('auth.photo_login') %></h2>
+  </aside>
+  <div class="auth-form">
+  <div class="authbox">
+  <h1><%= t('access.title') %></h1>
+  <p class="muted"><%= t('access.lead', { name: link.username }) %></p>
+
+  <form method="post" action="<%= action %>" class="form">
+    <% if (user) { %><input type="hidden" name="_csrf" value="<%= csrf %>"><% } %>
+    <div class="field">
+      <label for="email"><%= t('auth.email') %></label>
+      <input id="email" name="email" type="email" value="<%= values.email || '' %>" autocomplete="email" required autofocus aria-describedby="email-help">
+      <p class="field-help" id="email-help"><%= t('auth.email_help') %></p>
+      <% if (errors.email) { %><p class="field-error" role="alert"><%= errors.email %></p><% } %>
+    </div>
+    <div class="field">
+      <label for="password"><%= t('auth.password') %></label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-help">
+      <p class="field-help" id="password-help"><%= t('auth.password_help') %></p>
+      <% if (errors.password) { %><p class="field-error" role="alert"><%= errors.password %></p><% } %>
+    </div>
+    <button class="btn btn-block btn-lg"><%= t('access.go') %></button>
+  </form>
+</div>
+  </div>
+</div>
+
+<%- include('partials/foot') %>

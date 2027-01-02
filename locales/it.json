@@ -481,7 +481,9 @@
     "code_revoke": "Codice di garanzia revocato",
     "merge": "Account uniti",
     "badges": "Distintivi modificati",
-    "edit_post": "Messaggio modificato dal team"
+    "edit_post": "Messaggio modificato dal team",
+    "access_link": "Link di accesso creato",
+    "access_used": "Account recuperato con un link di accesso"
   },
   "rules": {
     "kicker": "Da leggere prima di scrivere",
@@ -624,5 +626,17 @@
     "link_title": "Discord",
     "link_button": "Collega il mio account Discord",
     "link_help": "Collega il tuo account Discord per accedere con quello la prossima volta."
+  },
+  "access": {
+    "none": "Questo account non ha una password.",
+    "none_help": "Un link di accesso permette al proprietario di sceglierne una.",
+    "button": "Crea un link di accesso",
+    "ready_title": "Link di accesso per {name}",
+    "ready_help": "Invia questo link alla persona tramite un canale privato. Funziona una sola volta, scade dopo 48 ore e non verrà più mostrato. Crearne uno nuovo annulla questo.",
+    "back": "Torna al profilo",
+    "title": "Scegli la tua password",
+    "lead": "L’account {name} ti aspetta. Inserisci il tuo indirizzo e-mail e una password per entrare.",
+    "go": "Accedi al mio account",
+    "expired": "Questo link non è più valido. Chiedine uno nuovo al team."
   }
 }

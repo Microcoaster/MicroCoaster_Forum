@@ -285,6 +285,8 @@ module.exports = {
   isMod,
   isAdmin,
   createSession,
+  sha,
+  token,
   destroySession,
   destroyUserSessions,
   sessionMiddleware,

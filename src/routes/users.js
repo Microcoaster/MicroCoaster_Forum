@@ -55,7 +55,8 @@ module.exports = (db) => {
     const profile = db.get(
       `SELECT id, username, role, badges, avatar, cover, title, bio, location, post_count, thread_count, reputation,
               created_at, last_seen_at, banned_until, muted_until, sanction_reason,
-              (password_hash = 'unclaimed') AS unclaimed
+              (password_hash = 'unclaimed') AS unclaimed,
+              (password_hash IN ('unclaimed', 'locked')) AS no_password
        FROM users WHERE username = ?`,
       req.params.username
     );

@@ -6,6 +6,7 @@ const forum = require('../forum');
 const markdown = require('../markdown');
 const view = require('../view');
 const { now } = require('../db');
+const config = require('../config');
 const warranty = require('../warranty');
 
 const clean = (value, max) => String(value || '').trim().slice(0, max);
@@ -196,6 +197,27 @@ module.exports = (db) => {
     });
     log(req, target.id, 'merge', `${source.username} → ${target.username}`);
     res.redirect(`/u/${target.username}`);
+  });
+
+  // Un compte importé n'a pas de mot de passe. Ce lien, à usage unique, laisse
+  // son propriétaire en choisir un. Il n'existe pas pour un compte déjà actif :
+  // il ne peut donc pas servir à prendre le compte de quelqu'un.
+  router.post('/admin/users/:id/access-link', adminOnly, (req, res, next) => {
+    const target = db.get('SELECT id, username, password_hash FROM users WHERE id = ?', parseInt(req.params.id, 10) || 0);
+    if (!target) return next();
+    if (target.password_hash !== 'unclaimed' && target.password_hash !== 'locked') return next(httpError(400, 'error.bad_request'));
+    const value = auth.token();
+    db.tx(() => {
+      db.run('DELETE FROM access_links WHERE user_id = ? OR expires_at < ?', target.id, now());
+      db.run('INSERT INTO access_links (token_hash, user_id, created_by, expires_at) VALUES (?, ?, ?, ?)', auth.sha(value), target.id, req.user.id, now() + 48 * 3600);
+    });
+    log(req, target.id, 'access_link');
+    res.render('admin/access-link', {
+      title: req.t('access.ready_title', { name: target.username }),
+      tab: 'users',
+      target,
+      link: `${config.publicUrl || `${req.protocol}://${req.get('host')}`}/access/${value}`,
+    });
   });
 
   router.post('/admin/users/:id/sanction', (req, res, next) => {

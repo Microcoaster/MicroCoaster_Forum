@@ -41,6 +41,15 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 
+-- Lien d'accès à usage unique, créé par un administrateur pour un compte
+-- importé qui n'a pas de mot de passe. Seule l'empreinte du jeton est gardée.
+CREATE TABLE IF NOT EXISTS access_links (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_by INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS categories (
   id INTEGER PRIMARY KEY,
   name_fr TEXT NOT NULL,

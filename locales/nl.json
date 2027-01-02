@@ -481,7 +481,9 @@
     "code_revoke": "Garantiecode ingetrokken",
     "merge": "Accounts samengevoegd",
     "badges": "Badges gewijzigd",
-    "edit_post": "Bericht bewerkt door het team"
+    "edit_post": "Bericht bewerkt door het team",
+    "access_link": "Toegangslink gemaakt",
+    "access_used": "Account opgehaald met een toegangslink"
   },
   "rules": {
     "kicker": "Lees dit voordat je post",
@@ -624,5 +626,17 @@
     "link_title": "Discord",
     "link_button": "Mijn Discord-account koppelen",
     "link_help": "Koppel je Discord-account om er de volgende keer mee in te loggen."
+  },
+  "access": {
+    "none": "Dit account heeft geen wachtwoord.",
+    "none_help": "Met een toegangslink kan de eigenaar er zelf een kiezen.",
+    "button": "Toegangslink maken",
+    "ready_title": "Toegangslink voor {name}",
+    "ready_help": "Stuur deze link via een privékanaal naar de persoon. Hij werkt één keer, verloopt na 48 uur en wordt niet opnieuw getoond. Een nieuwe link maakt deze ongeldig.",
+    "back": "Terug naar het profiel",
+    "title": "Kies je wachtwoord",
+    "lead": "Het account {name} wacht op je. Vul je e-mailadres en een wachtwoord in.",
+    "go": "Mijn account openen",
+    "expired": "Deze link is niet meer geldig. Vraag het team om een nieuwe."
   }
 }

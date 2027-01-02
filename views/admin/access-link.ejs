@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<%- include('../partials/admin-nav') %>
+
+<section class="card" role="status">
+  <h2 class="card-title"><%= t('access.ready_title', { name: target.username }) %></h2>
+  <p><%= t('access.ready_help') %></p>
+  <p class="mono access-link"><%= link %></p>
+  <p><a class="btn btn-sm" href="/u/<%= target.username %>"><%= t('access.back') %></a></p>
+</section>
+
+<%- include('../partials/foot') %>

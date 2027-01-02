@@ -481,7 +481,9 @@
     "code_revoke": "Garantiecode widerrufen",
     "merge": "Konten zusammengeführt",
     "badges": "Abzeichen geändert",
-    "edit_post": "Beitrag vom Team bearbeitet"
+    "edit_post": "Beitrag vom Team bearbeitet",
+    "access_link": "Zugangslink erstellt",
+    "access_used": "Konto per Zugangslink übernommen"
   },
   "rules": {
     "kicker": "Vor dem ersten Beitrag lesen",
@@ -624,5 +626,17 @@
     "link_title": "Discord",
     "link_button": "Mein Discord-Konto verknüpfen",
     "link_help": "Verknüpfe dein Discord-Konto, um dich beim nächsten Mal damit anzumelden."
+  },
+  "access": {
+    "none": "Dieses Konto hat kein Passwort.",
+    "none_help": "Mit einem Zugangslink kann die Person selbst eines wählen.",
+    "button": "Zugangslink erstellen",
+    "ready_title": "Zugangslink für {name}",
+    "ready_help": "Schicke diesen Link der Person über einen privaten Kanal. Er funktioniert einmal, läuft nach 48 Stunden ab und wird nicht noch einmal angezeigt. Ein neuer Link macht diesen ungültig.",
+    "back": "Zurück zum Profil",
+    "title": "Wähle dein Passwort",
+    "lead": "Das Konto {name} wartet auf dich. Gib deine E-Mail-Adresse und ein Passwort ein.",
+    "go": "Mein Konto öffnen",
+    "expired": "Dieser Link ist nicht mehr gültig. Bitte das Team um einen neuen."
   }
 }

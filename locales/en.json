@@ -481,7 +481,9 @@
     "code_revoke": "Warranty code revoked",
     "merge": "Accounts merged",
     "badges": "Badges changed",
-    "edit_post": "Post edited by the team"
+    "edit_post": "Post edited by the team",
+    "access_link": "Access link created",
+    "access_used": "Account claimed with an access link"
   },
   "rules": {
     "kicker": "Read before you post",
@@ -624,5 +626,17 @@
     "link_title": "Discord",
     "link_button": "Link my Discord account",
     "link_help": "Link your Discord account to sign in with it next time."
+  },
+  "access": {
+    "none": "This account has no password.",
+    "none_help": "An access link lets its owner choose one.",
+    "button": "Create an access link",
+    "ready_title": "Access link for {name}",
+    "ready_help": "Send this link to the person through a private channel. It works once, expires in 48 hours and will not be shown again. Creating a new one cancels this one.",
+    "back": "Back to profile",
+    "title": "Choose your password",
+    "lead": "The account {name} is waiting for you. Enter your email address and a password to get in.",
+    "go": "Open my account",
+    "expired": "This link is no longer valid. Ask the team for a new one."
   }
 }

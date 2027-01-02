@@ -126,6 +126,63 @@ module.exports = (db) => {
     }
   });
 
+  /* ---------- Lien d'accès à un compte importé ---------- */
+
+  const accessLink = (value) =>
+    db.get(
+      `SELECT l.token_hash, u.id, u.username, u.password_hash FROM access_links l JOIN users u ON u.id = l.user_id
+       WHERE l.token_hash = ? AND l.expires_at > ? AND u.password_hash IN ('unclaimed', 'locked')`,
+      auth.sha(String(value || '').slice(0, 100)),
+      now()
+    );
+  const accessPage = (req, res, link, values = {}, errors = {}) =>
+    res.render('access', { title: req.t('access.title'), link, action: req.path, values, errors });
+  const accessGone = (req, res) =>
+    res.status(404).render('error', { title: req.t('access.expired'), status: 404, message: req.t('access.expired') });
+
+  router.get('/access/:token', auth.rateLimit('access', 30, 600, { ipOnly: true }), (req, res) => {
+    const link = accessLink(req.params.token);
+    if (!link) return accessGone(req, res);
+    // L'adresse contient le jeton : elle ne doit ni rester en cache ni partir dans un Referer.
+    res.set('Cache-Control', 'no-store');
+    res.set('Referrer-Policy', 'no-referrer');
+    accessPage(req, res, link);
+  });
+
+  router.post('/access/:token', auth.rateLimit('access', 30, 600, { ipOnly: true }), async (req, res, next) => {
+    try {
+      const link = accessLink(req.params.token);
+      if (!link) return accessGone(req, res);
+      res.set('Cache-Control', 'no-store');
+      res.set('Referrer-Policy', 'no-referrer');
+      const email = String(req.body.email || '').trim().toLowerCase();
+      const password = String(req.body.password || '');
+      const errors = {};
+      if (email.length > 254 || !EMAIL.test(email)) errors.email = req.t('auth.email_invalid');
+      else if (db.get('SELECT 1 AS x FROM users WHERE email = ? AND id <> ?', email, link.id)) errors.email = req.t('auth.email_taken');
+      if (password.length < 8 || password.length > 200) errors.password = req.t('auth.password_short');
+      if (Object.keys(errors).length > 0) return accessPage(req, res.status(400), link, { email }, errors);
+      const hash = await auth.hashPassword(password);
+      // Le lien est consommé dans la même transaction : deux envois simultanés
+      // ne peuvent pas fixer deux mots de passe.
+      let used = false;
+      db.tx(() => {
+        used = db.run('DELETE FROM access_links WHERE token_hash = ?', link.token_hash).changes > 0;
+        if (!used) return;
+        db.run('DELETE FROM access_links WHERE user_id = ?', link.id);
+        db.run('UPDATE users SET password_hash = ?, email = ?, last_seen_at = ? WHERE id = ?', hash, email, now(), link.id);
+        db.run('DELETE FROM sessions WHERE user_id = ?', link.id);
+        db.run('INSERT INTO mod_log (moderator_id, target_user_id, action, detail, created_at) VALUES (?, ?, ?, ?, ?)', link.id, link.id, 'access_used', '', now());
+      });
+      if (!used) return accessGone(req, res);
+      if (req.sessionId) db.run('DELETE FROM sessions WHERE id = ?', req.sessionId);
+      auth.createSession(db, res, link.id);
+      res.redirect('/settings');
+    } catch (err) {
+      next(err);
+    }
+  });
+
   router.post('/logout', (req, res) => {
     auth.destroySession(db, req, res);
     res.redirect('/');

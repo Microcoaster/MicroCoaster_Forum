@@ -481,7 +481,9 @@
     "code_revoke": "Código de garantia revogado",
     "merge": "Contas unidas",
     "badges": "Distintivos alterados",
-    "edit_post": "Mensagem editada pela equipa"
+    "edit_post": "Mensagem editada pela equipa",
+    "access_link": "Ligação de acesso criada",
+    "access_used": "Conta recuperada com uma ligação de acesso"
   },
   "rules": {
     "kicker": "A ler antes de publicar",
@@ -624,5 +626,17 @@
     "link_title": "Discord",
     "link_button": "Ligar a minha conta Discord",
     "link_help": "Ligue a sua conta Discord para iniciar sessão com ela da próxima vez."
+  },
+  "access": {
+    "none": "Esta conta não tem palavra-passe.",
+    "none_help": "Uma ligação de acesso permite ao dono escolher uma.",
+    "button": "Criar uma ligação de acesso",
+    "ready_title": "Ligação de acesso para {name}",
+    "ready_help": "Envie esta ligação à pessoa por um canal privado. Funciona uma só vez, expira em 48 horas e não voltará a ser mostrada. Criar uma nova anula esta.",
+    "back": "Voltar ao perfil",
+    "title": "Escolha a sua palavra-passe",
+    "lead": "A conta {name} está à sua espera. Indique o seu endereço de e-mail e uma palavra-passe para entrar.",
+    "go": "Entrar na minha conta",
+    "expired": "Esta ligação já não é válida. Peça uma nova à equipa."
   }
 }

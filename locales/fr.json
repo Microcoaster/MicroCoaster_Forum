@@ -481,7 +481,9 @@
     "code_revoke": "Code de garantie révoqué",
     "merge": "Comptes réunis",
     "badges": "Insignes modifiés",
-    "edit_post": "Message modifié par l’équipe"
+    "edit_post": "Message modifié par l’équipe",
+    "access_link": "Lien d’accès créé",
+    "access_used": "Compte récupéré par lien d’accès"
   },
   "rules": {
     "kicker": "À lire avant de poster",
@@ -624,5 +626,17 @@
     "link_title": "Discord",
     "link_button": "Relier mon compte Discord",
     "link_help": "Reliez votre compte Discord pour vous connecter avec lui la prochaine fois."
+  },
+  "access": {
+    "none": "Ce compte n’a pas de mot de passe.",
+    "none_help": "Un lien d’accès laisse son propriétaire en choisir un.",
+    "button": "Créer un lien d’accès",
+    "ready_title": "Lien d’accès pour {name}",
+    "ready_help": "Envoyez ce lien à la personne par un canal privé. Il ne sert qu’une fois, expire dans 48 heures et ne sera plus affiché. En créer un nouveau annule celui-ci.",
+    "back": "Retour au profil",
+    "title": "Choisissez votre mot de passe",
+    "lead": "Le compte {name} vous attend. Donnez votre adresse e-mail et un mot de passe pour y entrer.",
+    "go": "Accéder à mon compte",
+    "expired": "Ce lien n’est plus valable. Demandez-en un nouveau à l’équipe."
   }
 }
